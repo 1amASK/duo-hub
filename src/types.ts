@@ -1,4 +1,4 @@
-export type TabId = "today" | "workouts" | "schedule" | "money" | "settings";
+export type TabId = "today" | "workouts" | "schedule" | "reminders" | "money" | "settings";
 
 export type ThemePreference = "system" | "light" | "dark";
 
@@ -27,6 +27,11 @@ export interface Exercise {
   lines: string[];
   alt: string | null;
   rest?: string;
+  restSeconds?: number;
+  /** Optional timed segment length in seconds (holds, timed warm-up/cool-down moves). */
+  durationSeconds?: number;
+  /** Optional interval timer: work and rest seconds per round, and the number of rounds. */
+  intervals?: { work: number; rest: number; rounds: number };
   tempo?: string;
   alternatives: string[];
   cues?: ExerciseCues;
@@ -98,14 +103,29 @@ export interface Weather {
 }
 
 export interface TodaySection {
+  calendar?: import("./calendar-snapshot").CalendarSnapshot;
   date: string;
   dayType: string;
   note?: string;
   glance?: string;
+  glanceItems?: GlanceItem[];
   coursera?: CourseraBlock;
   reminders: Reminder[];
   weather?: Weather;
   workout: Workout;
+}
+
+export interface ScheduleDetailStep {
+  text: string;
+  minutes?: number;
+  done?: boolean;
+}
+
+export interface ScheduleDetailSections {
+  goal?: string;
+  steps?: ScheduleDetailStep[];
+  ifAble?: ScheduleDetailStep[];
+  note?: string;
 }
 
 export interface ScheduleBlock {
@@ -114,6 +134,7 @@ export interface ScheduleBlock {
   label: string;
   title?: string;
   detail?: string;
+  detailSections?: ScheduleDetailSections;
   kind?: string;
 }
 
@@ -127,6 +148,7 @@ export interface ScheduleSection {
 }
 
 export interface BudgetLine {
+  id?: string;
   name: string;
   spent: number;
   budget: number;
@@ -157,6 +179,12 @@ export interface NetWorth {
 export interface NetWorthPoint {
   date: string;
   value: number;
+  estimated?: boolean;
+}
+
+export interface BudgetAllocation {
+  budgetCategoryId: string;
+  amount: number;
 }
 
 export interface Transaction {
@@ -166,6 +194,10 @@ export interface Transaction {
   accountLast4: string | null;
   amount: number;
   pending: boolean;
+  /** Budget row this spending counts toward (matches BudgetLine.id / name). */
+  budgetCategoryId?: string;
+  /** Present when one transaction is split across budget categories. */
+  budgetAllocations?: BudgetAllocation[];
 }
 
 export interface UpcomingBill {
@@ -229,6 +261,48 @@ export interface Freshness {
   schedule?: string;
   money?: string;
   tsp?: string;
+  reminders?: string;
+  work?: string;
+}
+
+export interface AppleReminderItem {
+  id: string;
+  title: string;
+  list: string;
+  due?: string | null;
+  allDay?: boolean;
+  repeat?: string | null;
+  completed?: boolean;
+  notesExcerpt?: string | null;
+  createdAt?: string | null;
+  clientId?: string | null;
+}
+
+export interface RemindersSection {
+  updatedAt?: string;
+  status?: "ok" | "stale" | "unavailable";
+  shoppingCount?: number;
+  items: AppleReminderItem[];
+}
+
+export type WorkGroup = "your_tasks" | "track" | "general" | "maybe";
+
+export interface WorkAgendaItem {
+  id: string;
+  notionPageId?: string | null;
+  date?: string | null;
+  title: string;
+  group: WorkGroup;
+  time?: string | null;
+  detail?: string | null;
+  done?: boolean;
+  kind?: "task" | "note";
+}
+
+export interface WorkSection {
+  updatedAt?: string;
+  status?: "ok" | "stale" | "unavailable";
+  items: WorkAgendaItem[];
 }
 
 export interface HubConfig {
@@ -243,6 +317,8 @@ export interface Snapshot {
   today: TodaySection;
   schedule: ScheduleSection;
   money: MoneySection;
+  reminders?: RemindersSection;
+  work?: WorkSection;
   config: HubConfig;
 }
 
@@ -267,3 +343,47 @@ export interface ClassifiedBlock extends ScheduleBlock {
 export type StaleLevel = "fresh" | "aging" | "stale";
 
 export type MoneyView = "overview" | "transactions" | "upcoming" | "accounts";
+
+export type GlanceKind = "workout" | "study" | "calendar" | "bill" | "reminder" | "budget" | "other";
+
+export interface GlanceLink {
+  label: string;
+  tab: "workouts" | "schedule" | "money" | "reminders";
+}
+
+export interface GlanceSegment {
+  name: string;
+  duration?: string;
+}
+
+export interface GlanceDetail {
+  title?: string;
+  timeWindow?: string;
+  segments?: GlanceSegment[];
+  equipment?: string;
+  course?: string;
+  module?: string;
+  goal?: string;
+  steps?: ScheduleDetailStep[];
+  ifAble?: ScheduleDetailStep[];
+  events?: { title: string; when: string; notes?: string }[];
+  payee?: string;
+  amount?: number;
+  due?: string;
+  accountName?: string;
+  status?: string;
+  reminders?: { title: string; list?: string; time?: string }[];
+  spent?: number;
+  target?: number;
+  cap?: number;
+  overLimit?: { name: string; spent: number; budget: number }[];
+  notes?: string;
+}
+
+export interface GlanceItem {
+  id: string;
+  short: string;
+  kind: GlanceKind;
+  detail: GlanceDetail;
+  link?: GlanceLink | null;
+}

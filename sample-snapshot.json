@@ -6,7 +6,9 @@
     "workout": "2027-03-18T05:05:00-07:00",
     "schedule": "2027-03-18T06:40:00-07:00",
     "money": "2027-03-17T19:05:00-07:00",
-    "tsp": "2027-02-26"
+    "tsp": "2027-02-26",
+    "reminders": "2027-03-18T06:50:00-07:00",
+    "work": "2027-03-18T06:50:00-07:00"
   },
   "today": {
     "date": "2027-03-18",
@@ -240,7 +242,8 @@
                 "setup": "Lie back with dumbbells over the chest, wrists stacked.",
                 "move": "Press up and slightly in, then lower with control.",
                 "avoid": "Flaring the elbows straight out."
-              }
+              },
+              "restSeconds": 40
             },
             {
               "name": "Sample seated row",
@@ -258,7 +261,8 @@
                 "setup": "Sit tall, arms long, shoulders down.",
                 "move": "Pull the elbows back and squeeze the shoulder blades.",
                 "avoid": "Rounding the upper back."
-              }
+              },
+              "restSeconds": 40
             },
             {
               "name": "Sample reverse fly",
@@ -274,7 +278,8 @@
                 "setup": "Hinge slightly, dumbbells hanging under the shoulders.",
                 "move": "Raise the arms out to the sides with soft elbows.",
                 "avoid": "Swinging the weights up."
-              }
+              },
+              "restSeconds": 40
             }
           ]
         },
@@ -298,7 +303,8 @@
                 "setup": "Hold one dumbbell at the chest, feet about shoulder width.",
                 "move": "Sit down between the heels and stand up.",
                 "avoid": "Heels lifting off the floor."
-              }
+              },
+              "restSeconds": 40
             },
             {
               "name": "Sample glute bridge",
@@ -314,7 +320,8 @@
                 "setup": "Lie on the back, feet flat, dumbbell across the hips.",
                 "move": "Drive through the heels until the hips are level.",
                 "avoid": "Overarching the lower back at the top."
-              }
+              },
+              "restSeconds": 40
             },
             {
               "name": "Sample side plank",
@@ -330,12 +337,131 @@
                 "setup": "Elbow under the shoulder, feet stacked or staggered.",
                 "move": "Lift the hips into a straight line.",
                 "avoid": "Letting the hips sag."
-              }
+              },
+              "restSeconds": 40
             }
           ]
         }
       ]
-    }
+    },
+    "glanceItems": [
+      {
+        "id": "sample-glance-1",
+        "short": "Sample Strength from 5:40 to 6:25 AM.",
+        "kind": "workout",
+        "detail": {
+          "title": "Sample Strength",
+          "timeWindow": "5:40 to 6:25 AM",
+          "segments": [
+            {
+              "name": "Warm-up",
+              "duration": "6 min"
+            },
+            {
+              "name": "Push-ups",
+              "duration": "Sets: 3 · Reps: 10"
+            },
+            {
+              "name": "Bent-over DB row",
+              "duration": "Sets: 3 · Reps: 10"
+            },
+            {
+              "name": "Cool-down",
+              "duration": "5 min"
+            }
+          ],
+          "equipment": "Two sample dumbbells and a mat"
+        },
+        "link": {
+          "label": "Open Workout",
+          "tab": "workouts"
+        }
+      },
+      {
+        "id": "sample-glance-2",
+        "short": "Review the sample course this morning.",
+        "kind": "study",
+        "detail": {
+          "course": "Sample Analytics Course",
+          "module": "Module 3 · Tables",
+          "goal": "Finish one practice quiz.",
+          "steps": [
+            {
+              "text": "Read the sample lesson.",
+              "done": false
+            },
+            {
+              "text": "Try the practice quiz.",
+              "done": false
+            }
+          ],
+          "ifAble": [
+            {
+              "text": "Optional extra reading."
+            }
+          ],
+          "notes": "At most 1 module a day."
+        },
+        "link": {
+          "label": "Open Schedule",
+          "tab": "schedule"
+        }
+      },
+      {
+        "id": "sample-glance-3",
+        "short": "No calendar events today.",
+        "kind": "calendar",
+        "detail": {
+          "events": []
+        },
+        "link": {
+          "label": "Open Schedule",
+          "tab": "schedule"
+        }
+      },
+      {
+        "id": "sample-glance-4",
+        "short": "Sample card payment is due today.",
+        "kind": "bill",
+        "detail": {
+          "payee": "Sample card",
+          "accountName": "Sample card",
+          "amount": 25,
+          "status": "due",
+          "due": "2027-03-18"
+        },
+        "link": {
+          "label": "Open Money",
+          "tab": "money"
+        }
+      },
+      {
+        "id": "sample-glance-5",
+        "short": "Return the library hold.",
+        "kind": "reminder",
+        "detail": {
+          "title": "Return the library hold",
+          "notes": "Due this afternoon"
+        },
+        "link": {
+          "label": "Open Reminders",
+          "tab": "reminders"
+        }
+      },
+      {
+        "id": "sample-glance-6",
+        "short": "Sample budget is on track.",
+        "kind": "budget",
+        "detail": {
+          "title": "Sample budget",
+          "notes": "Under the sample target."
+        },
+        "link": {
+          "label": "Open Money",
+          "tab": "money"
+        }
+      }
+    ]
   },
   "schedule": {
     "days": [
@@ -372,7 +498,43 @@
             "label": "Study block",
             "detail": "Sample course review: tables, joins, and one practice quiz.",
             "kind": "other",
-            "title": "Study block"
+            "title": "Study block",
+            "detailSections": {
+              "goal": "Half of Module 2 — Sample Networking Fundamentals",
+              "steps": [
+                {
+                  "text": "Packet headers overview",
+                  "minutes": 6,
+                  "done": true
+                },
+                {
+                  "text": "Routing table basics",
+                  "minutes": 10,
+                  "done": false
+                },
+                {
+                  "text": "Lab: Trace sample routes",
+                  "minutes": 25,
+                  "done": false
+                },
+                {
+                  "text": "Review lab notes",
+                  "minutes": 8,
+                  "done": false
+                }
+              ],
+              "ifAble": [
+                {
+                  "text": "Optional practice quiz",
+                  "minutes": 15
+                },
+                {
+                  "text": "Skim next section intro",
+                  "minutes": 10
+                }
+              ],
+              "note": "About 50 min plus breaks. Default pace is half a module."
+            }
           },
           {
             "start": "09:00",
@@ -456,7 +618,43 @@
             "label": "Study block",
             "kind": "other",
             "title": "Study block",
-            "detail": "Sample course review: tables, joins, and one practice quiz."
+            "detail": "Sample course review: tables, joins, and one practice quiz.",
+            "detailSections": {
+              "goal": "Half of Module 2 — Sample Networking Fundamentals",
+              "steps": [
+                {
+                  "text": "Packet headers overview",
+                  "minutes": 6,
+                  "done": true
+                },
+                {
+                  "text": "Routing table basics",
+                  "minutes": 10,
+                  "done": false
+                },
+                {
+                  "text": "Lab: Trace sample routes",
+                  "minutes": 25,
+                  "done": false
+                },
+                {
+                  "text": "Review lab notes",
+                  "minutes": 8,
+                  "done": false
+                }
+              ],
+              "ifAble": [
+                {
+                  "text": "Optional practice quiz",
+                  "minutes": 15
+                },
+                {
+                  "text": "Skim next section intro",
+                  "minutes": 10
+                }
+              ],
+              "note": "About 50 min plus breaks. Default pace is half a module."
+            }
           },
           {
             "start": "12:00",
@@ -687,55 +885,68 @@
     "history": [
       {
         "date": "2026-12-18",
-        "value": 14922.55
+        "value": 14922.55,
+        "estimated": true
       },
       {
         "date": "2026-12-25",
-        "value": 14904.15
+        "value": 14904.15,
+        "estimated": true
       },
       {
         "date": "2027-01-01",
-        "value": 14931.75
+        "value": 14931.75,
+        "estimated": true
       },
       {
         "date": "2027-01-08",
-        "value": 14973.9
+        "value": 14973.9,
+        "estimated": true
       },
       {
         "date": "2027-01-15",
-        "value": 14955.5
+        "value": 14955.5,
+        "estimated": true
       },
       {
         "date": "2027-01-22",
-        "value": 14983.1
+        "value": 14983.1,
+        "estimated": true
       },
       {
         "date": "2027-01-29",
-        "value": 15025.25
+        "value": 15025.25,
+        "estimated": true
       },
       {
         "date": "2027-02-05",
-        "value": 15006.85
+        "value": 15006.85,
+        "estimated": true
       },
       {
         "date": "2027-02-12",
-        "value": 15034.45
+        "value": 15034.45,
+        "estimated": false
       },
       {
         "date": "2027-02-19",
-        "value": 15076.6
+        "value": 15076.6,
+        "estimated": false
       },
       {
         "date": "2027-02-26",
-        "value": 15058.2
+        "value": 15058.2,
+        "estimated": false
       },
       {
         "date": "2027-03-05",
-        "value": 15085.8
+        "value": 15085.8,
+        "estimated": false
       },
       {
         "date": "2027-03-17",
-        "value": 15300.15
+        "value": 15300.15,
+        "estimated": false
       }
     ],
     "pace": {
@@ -749,37 +960,44 @@
       {
         "name": "Sample rent share",
         "spent": 0,
-        "budget": 280
+        "budget": 280,
+        "id": "Sample rent share"
       },
       {
         "name": "Sample utilities",
         "spent": 42.1,
-        "budget": 90
+        "budget": 90,
+        "id": "Sample utilities"
       },
       {
         "name": "Sample groceries",
         "spent": 61.4,
-        "budget": 180
+        "budget": 180,
+        "id": "Sample groceries"
       },
       {
         "name": "Sample transit",
         "spent": 18.5,
-        "budget": 70
+        "budget": 70,
+        "id": "Sample transit"
       },
       {
         "name": "Sample household",
         "spent": 26.2,
-        "budget": 160
+        "budget": 160,
+        "id": "Sample household"
       },
       {
         "name": "Sample fun",
         "spent": 0,
-        "budget": 80
+        "budget": 80,
+        "id": "Sample fun"
       },
       {
         "name": "Sample other",
         "spent": 0,
-        "budget": 60
+        "budget": 60,
+        "id": "Sample other"
       }
     ],
     "accounts": [
@@ -850,7 +1068,8 @@
         "category": "Groceries",
         "accountLast4": "0001",
         "amount": -32.18,
-        "pending": false
+        "pending": false,
+        "budgetCategoryId": "Sample groceries"
       },
       {
         "date": "2027-03-17",
@@ -858,7 +1077,8 @@
         "category": "Transit",
         "accountLast4": "0001",
         "amount": -6.5,
-        "pending": true
+        "pending": true,
+        "budgetCategoryId": "Sample transit"
       },
       {
         "date": "2027-03-16",
@@ -890,7 +1110,8 @@
         "category": "Household",
         "accountLast4": "0002",
         "amount": -26.2,
-        "pending": false
+        "pending": false,
+        "budgetCategoryId": "Sample household"
       },
       {
         "date": "2027-03-15",
@@ -898,7 +1119,8 @@
         "category": "Utilities",
         "accountLast4": "0001",
         "amount": -42.1,
-        "pending": false
+        "pending": false,
+        "budgetCategoryId": "Sample utilities"
       },
       {
         "date": "2027-03-15",
@@ -915,6 +1137,24 @@
         "accountLast4": "0001",
         "amount": -14,
         "pending": false
+      },
+      {
+        "date": "2027-03-13",
+        "merchant": "Sample Grocer",
+        "category": "Groceries",
+        "accountLast4": "0001",
+        "amount": -29.22,
+        "pending": false,
+        "budgetCategoryId": "Sample groceries"
+      },
+      {
+        "date": "2027-03-13",
+        "merchant": "Sample Bus",
+        "category": "Transit",
+        "accountLast4": "0001",
+        "amount": -12,
+        "pending": false,
+        "budgetCategoryId": "Sample transit"
       }
     ],
     "bills": [
@@ -988,5 +1228,107 @@
   },
   "config": {
     "chatUrl": ""
+  },
+  "reminders": {
+    "updatedAt": "2027-03-18T06:50:00-07:00",
+    "status": "ok",
+    "shoppingCount": 7,
+    "items": [
+      {
+        "id": "sample-rem-1",
+        "title": "Sample: Renew certification",
+        "list": "Work",
+        "due": "2027-03-17",
+        "allDay": true,
+        "repeat": null,
+        "completed": false
+      },
+      {
+        "id": "sample-rem-2",
+        "title": "Sample: Pay credit card",
+        "list": "Life",
+        "due": "2027-03-18T09:00:00-07:00",
+        "allDay": false,
+        "repeat": "Monthly",
+        "completed": false
+      },
+      {
+        "id": "sample-rem-3",
+        "title": "Sample: Call the bank",
+        "list": "Reminders",
+        "due": "2027-03-18T14:00:00-07:00",
+        "allDay": false,
+        "repeat": null,
+        "completed": false
+      },
+      {
+        "id": "sample-rem-4",
+        "title": "Sample: Review lesson",
+        "list": "Learning",
+        "due": "2027-03-18T07:00:00-07:00",
+        "allDay": false,
+        "repeat": null,
+        "completed": true
+      },
+      {
+        "id": "sample-rem-5",
+        "title": "Sample: Check insurance quotes",
+        "list": "Life",
+        "due": "2027-03-21",
+        "allDay": true,
+        "repeat": null,
+        "completed": false
+      }
+    ]
+  },
+  "work": {
+    "updatedAt": "2027-03-18T06:50:00-07:00",
+    "status": "ok",
+    "items": [
+      {
+        "id": "sample-work-1",
+        "notionPageId": null,
+        "date": "2027-03-18",
+        "title": "Sample: Submit training roster",
+        "group": "your_tasks",
+        "time": "1500",
+        "detail": null,
+        "done": false,
+        "kind": "task"
+      },
+      {
+        "id": "sample-work-2",
+        "notionPageId": null,
+        "date": "2027-03-18",
+        "title": "Sample: Send updated lesson plan",
+        "group": "your_tasks",
+        "time": "1200",
+        "detail": null,
+        "done": true,
+        "kind": "task"
+      },
+      {
+        "id": "sample-work-3",
+        "notionPageId": null,
+        "date": "2027-03-18",
+        "title": "Sample: Barracks inspection prep",
+        "group": "track",
+        "time": "Bldg A",
+        "detail": null,
+        "done": false,
+        "kind": "task"
+      },
+      {
+        "id": "sample-work-4",
+        "notionPageId": null,
+        "date": "2027-03-18",
+        "title": "Sample: Class PT",
+        "group": "general",
+        "time": "0600",
+        "detail": null,
+        "done": true,
+        "kind": "task"
+      }
+    ]
   }
 }

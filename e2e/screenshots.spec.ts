@@ -75,7 +75,7 @@ test("today before 7 AM outer light", async ({ page }) => {
 test("today after 7 AM outer dark", async ({ page }) => {
   await page.setViewportSize({ width: 466, height: 678 });
   await openHub(page, "dark", "#/today", AFTERNOON);
-  await expect(page.locator(".kicker", { hasText: "Today at a glance" })).toBeVisible();
+  await expect(page.locator(".kicker", { hasText: "Today At A Glance" })).toBeVisible();
   await expect(page.locator(".hdr", { hasText: "Schedule" })).toHaveCount(0);
   await page.screenshot({ path: resolve(OUT, "today-after-7-dark-outer.png"), fullPage: false });
 });
@@ -100,7 +100,7 @@ test("settings inner light", async ({ page }) => {
   await page.setViewportSize({ width: 951, height: 669 });
   await openHub(page, "light", "#/settings");
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
-  await expect(page.getByText("Live preview")).toBeVisible();
+  await expect(page.getByText("Live Preview")).toBeVisible();
   await page.screenshot({ path: resolve(OUT, "settings-light-inner.png"), fullPage: false });
 });
 
@@ -118,5 +118,5 @@ test("today strike-through and current highlight", async ({ page }) => {
   await openHub(page, "light", "#/schedule");
   await expect(page.locator(".li.done .n", { hasText: "Wake" })).toBeVisible();
   await expect(page.locator(".li.current .n", { hasText: "Sample Strength" })).toBeVisible();
-  await expect(page.getByText("NOW")).toBeVisible();
+  await expect(page.getByText("NOW", { exact: true })).toBeVisible();
 });

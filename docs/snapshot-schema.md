@@ -1,5 +1,7 @@
 # Snapshot schema (version 2)
 
+Later version 2 additions include `today.glanceItems`, optional `reminders` and `work` sections, `block.detailSections`, `exercise.restSeconds`, and `netWorthPoint.estimated`. The committed sample includes invented examples of the reminders, work agenda, and glance details.
+
 Duo Hub reads one JSON file, `snapshot.json`, plus exercise images under `img/`. The committed file `sample-snapshot.json` is **invented sample data** for local development and screenshots. The real snapshot is injected at deploy time and must never be committed.
 
 Schema file: [`schema/snapshot.schema.json`](../schema/snapshot.schema.json)

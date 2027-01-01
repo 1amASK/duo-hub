@@ -1,0 +1,8 @@
+# Placeholder config for local reference. Fill in your own values outside git.
+name = "your-pages-project"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "duo-hub"
+database_id = "<D1_DATABASE_ID>"

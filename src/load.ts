@@ -4,7 +4,7 @@ import type { ParseResult } from "./types";
 export type LoadOutcome =
   | { kind: "ok"; result: ParseResult; fromCache: boolean }
   | { kind: "auth" }
-  | { kind: "offline"; result: ParseResult | null }
+  | { kind: "offline"; result: ParseResult | null; message?: string }
   | { kind: "error"; message: string };
 
 const SNAPSHOT_URL = "/snapshot.json";
@@ -59,8 +59,10 @@ export async function loadSnapshot(): Promise<LoadOutcome> {
 
     if (!response.ok) {
       const cached = await readCachedSnapshot();
-      if (cached?.snapshot) return { kind: "offline", result: cached };
-      return { kind: "error", message: `Snapshot request failed (${response.status})` };
+      if (cached?.snapshot) {
+        return { kind: "offline", result: cached, message: `Could not refresh right now (error ${response.status}). Showing your last saved data.` };
+      }
+      return { kind: "error", message: `Could not load your latest data (error ${response.status}).` };
     }
 
     const contentType = response.headers.get("content-type") ?? "";
@@ -74,8 +76,12 @@ export async function loadSnapshot(): Promise<LoadOutcome> {
     return { kind: "ok", result, fromCache: false };
   } catch {
     const cached = await readCachedSnapshot();
-    if (cached?.snapshot) return { kind: "offline", result: cached };
-    if (!navigator.onLine) return { kind: "offline", result: cached };
+    if (cached?.snapshot) {
+      return { kind: "offline", result: cached, message: "Offline or connection dropped. Showing your last saved data." };
+    }
+    if (!navigator.onLine) {
+      return { kind: "offline", result: cached, message: "You are offline and no saved data is on this phone yet." };
+    }
     return { kind: "auth" };
   }
 }

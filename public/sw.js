@@ -1,4 +1,4 @@
-const SHELL_CACHE = "duo-hub-shell-v2";
+const SHELL_CACHE = "duo-hub-shell-v5";
 const SNAPSHOT_CACHE = "duo-hub-snapshot-v1";
 const IMAGE_CACHE = "duo-hub-images-v1";
 const SHELL_URLS = [
@@ -78,6 +78,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/api/")) return;
 
   if (isSnapshotRequest(url)) {
     event.respondWith(networkFirstSnapshot(request));

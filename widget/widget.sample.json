@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "generatedAt": "2027-03-18T06:50:00-07:00",
+  "date": "2027-03-18",
+  "timezone": "America/Los_Angeles",
+  "previousDay": false,
+  "weather": {
+    "summary": "Partly cloudy",
+    "high": "68\u00b0",
+    "low": "51\u00b0"
+  },
+  "budget": {
+    "month": "2027-03",
+    "previousMonth": false,
+    "spent": 148,
+    "target": 920,
+    "cap": 1100,
+    "projected": 260,
+    "pace": "on_track",
+    "targetBalance": {
+      "left": 772,
+      "over": 0
+    },
+    "capBalance": {
+      "left": 952,
+      "over": 0
+    }
+  },
+  "atAGlance": [
+    "Jump rope starts at 10 AM.",
+    "Half a course module is planned for today.",
+    "Return the library books this afternoon.",
+    "Dinner plans start at 6 PM."
+  ]
+}

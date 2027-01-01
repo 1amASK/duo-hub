@@ -1,3 +1,4 @@
+import { validateCalendarSnapshot } from "./calendar-snapshot";
 import type {
   Account,
   BudgetLine,
@@ -20,12 +21,19 @@ import type {
   RecurringBill,
   Reminder,
   ScheduleBlock,
+  ScheduleDetailSections,
+  ScheduleDetailStep,
   ScheduleDay,
   ScheduleSection,
   Snapshot,
   Superset,
+  AppleReminderItem,
+  RemindersSection,
   TodaySection,
   Transaction,
+  WorkAgendaItem,
+  WorkGroup,
+  WorkSection,
   TspHolding,
   UpcomingBill,
   ValidationIssue,
@@ -121,10 +129,27 @@ function parseExercise(value: unknown, path: string, issues: ValidationIssue[]):
     lines: lines.length > 0 ? lines : ["Details unavailable"],
     alt: alt && alt.length > 0 ? alt : alternatives[0] ?? null,
     rest: asString(value.rest) ?? undefined,
+    restSeconds: (() => {
+      const s = asNumber(value.restSeconds);
+      return s !== null && s >= 0 ? s : undefined;
+    })(),
     tempo: asString(value.tempo) ?? undefined,
     alternatives,
     cues: parseCues(value.cues),
     pictureNote: asString(value.pictureNote) ?? undefined,
+    durationSeconds: (() => {
+      const s = asNumber(value.durationSeconds);
+      return s !== null && s > 0 ? s : undefined;
+    })(),
+    intervals: (() => {
+      const iv = value.intervals;
+      if (!isRecord(iv)) return undefined;
+      const work = asNumber(iv.work);
+      const rest = asNumber(iv.rest);
+      const rounds = asInteger(iv.rounds);
+      if (work === null || work <= 0 || rounds === null || rounds < 1) return undefined;
+      return { work, rest: rest !== null && rest >= 0 ? rest : 0, rounds };
+    })(),
   };
 }
 
@@ -289,10 +314,66 @@ function parseToday(value: unknown, issues: ValidationIssue[]): TodaySection | n
     dayType,
     note: asString(value.note) ?? undefined,
     glance: asString(value.glance) ?? undefined,
+    glanceItems: parseGlanceItems(value.glanceItems),
     coursera: parseCoursera(value.coursera),
     reminders,
     weather: parseWeather(value.weather),
     workout,
+    ...(value.calendar !== undefined ? calendarField(value.calendar) : {}),
+  };
+}
+
+
+function parseGlanceItems(value: unknown): TodaySection["glanceItems"] {
+  if (!Array.isArray(value)) return undefined;
+  const kinds = new Set(["workout", "study", "calendar", "bill", "reminder", "budget", "other"]);
+  const tabs = new Set(["workouts", "schedule", "money", "reminders"]);
+  const items = value.flatMap((raw) => {
+    if (!isRecord(raw)) return [];
+    const id = asString(raw.id);
+    const short = asString(raw.short);
+    const kind = asString(raw.kind);
+    if (!id || !short || !kind || !kinds.has(kind)) return [];
+    const detail = isRecord(raw.detail) ? raw.detail : {};
+    let link: { label: string; tab: "workouts" | "schedule" | "money" | "reminders" } | null = null;
+    if (isRecord(raw.link)) {
+      const label = asString(raw.link.label);
+      const tab = asString(raw.link.tab);
+      if (label && tab && tabs.has(tab)) link = { label, tab: tab as "workouts" | "schedule" | "money" | "reminders" };
+    }
+    return [{ id, short, kind: kind as "workout" | "study" | "calendar" | "bill" | "reminder" | "budget" | "other", detail: detail as never, link }];
+  });
+  return items.length ? items : undefined;
+}
+
+function parseDetailSteps(value: unknown): ScheduleDetailStep[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const text = asString(item.text);
+    if (!text) return [];
+    const minutes = asNumber(item.minutes);
+    const done = typeof item.done === "boolean" ? item.done : undefined;
+    return [{
+      text,
+      ...(minutes !== null && minutes >= 0 ? { minutes } : {}),
+      ...(done !== undefined ? { done } : {}),
+    }];
+  });
+}
+
+function parseDetailSections(value: unknown): ScheduleDetailSections | undefined {
+  if (!isRecord(value)) return undefined;
+  const goal = asString(value.goal) ?? undefined;
+  const steps = parseDetailSteps(value.steps);
+  const ifAble = parseDetailSteps(value.ifAble);
+  const note = asString(value.note) ?? undefined;
+  if (!goal && steps.length === 0 && ifAble.length === 0 && !note) return undefined;
+  return {
+    ...(goal ? { goal } : {}),
+    ...(steps.length > 0 ? { steps } : {}),
+    ...(ifAble.length > 0 ? { ifAble } : {}),
+    ...(note ? { note } : {}),
   };
 }
 
@@ -323,6 +404,7 @@ function parseBlock(value: unknown, path: string, issues: ValidationIssue[]): Sc
     label,
     title: title ?? undefined,
     detail: asString(value.detail) ?? undefined,
+    detailSections: parseDetailSections(value.detailSections),
     kind: asString(value.kind) ?? undefined,
   };
 }
@@ -374,7 +456,7 @@ function parseLine(value: unknown, path: string, issues: ValidationIssue[]): Bud
     issues.push(issue(path, "Budget line needs name, spent, and budget"));
     return null;
   }
-  return { name, spent, budget };
+  return { id: asString(value.id) ?? name, name, spent, budget };
 }
 
 function parseLast4(value: unknown, path: string, issues: ValidationIssue[]): string | null {
@@ -443,7 +525,7 @@ function parseHistory(value: unknown): NetWorthPoint[] {
     const date = asString(item.date);
     const amount = asNumber(item.value);
     if (!date || amount === null) return [];
-    return [{ date, value: amount }];
+    return [{ date, value: amount, ...(typeof item.estimated === "boolean" ? { estimated: item.estimated } : {}) }];
   });
 }
 
@@ -464,6 +546,13 @@ function parseTransaction(value: unknown, path: string, issues: ValidationIssue[
     accountLast4: parseLast4(value.accountLast4, `${path}.accountLast4`, issues),
     amount,
     pending: value.pending === true,
+    budgetCategoryId: asString(value.budgetCategoryId) ?? undefined,
+    budgetAllocations: Array.isArray(value.budgetAllocations)
+      ? value.budgetAllocations
+          .filter((a): a is Record<string, unknown> => isRecord(a))
+          .map((a) => ({ budgetCategoryId: asString(a.budgetCategoryId) ?? "", amount: asNumber(a.amount) ?? 0 }))
+          .filter((a) => a.budgetCategoryId.length > 0)
+      : undefined,
   };
 }
 
@@ -590,6 +679,75 @@ function parseConfig(value: unknown): HubConfig {
   return { chatUrl: asString(value.chatUrl) ?? "" };
 }
 
+
+function parseStatus(value: unknown): "ok" | "stale" | "unavailable" | undefined {
+  return value === "ok" || value === "stale" || value === "unavailable" ? value : undefined;
+}
+
+function parseWorkGroup(value: unknown): WorkGroup | null {
+  return value === "your_tasks" || value === "track" || value === "general" || value === "maybe" ? value : null;
+}
+
+function parseRemindersSection(value: unknown): RemindersSection | undefined {
+  if (!isRecord(value) || !Array.isArray(value.items)) return undefined;
+  const items: AppleReminderItem[] = [];
+  for (const raw of value.items) {
+    if (!isRecord(raw)) continue;
+    const id = asString(raw.id);
+    const title = asString(raw.title);
+    const list = asString(raw.list);
+    if (!id || !title || !list) continue;
+    items.push({
+      id,
+      title,
+      list,
+      due: raw.due === null ? null : (asString(raw.due) ?? null),
+      allDay: typeof raw.allDay === "boolean" ? raw.allDay : false,
+      repeat: raw.repeat === null ? null : (asString(raw.repeat) ?? null),
+      completed: typeof raw.completed === "boolean" ? raw.completed : false,
+      notesExcerpt: raw.notesExcerpt === null ? null : (asString(raw.notesExcerpt) ?? undefined),
+      ...(asString(raw.createdAt) ? { createdAt: asString(raw.createdAt) } : {}),
+      ...(asString(raw.clientId) ? { clientId: asString(raw.clientId) } : {}),
+    });
+  }
+  const shoppingCount = asInteger(value.shoppingCount);
+  return {
+    updatedAt: asString(value.updatedAt) ?? undefined,
+    status: parseStatus(value.status),
+    shoppingCount: shoppingCount !== null && shoppingCount >= 0 ? shoppingCount : undefined,
+    items,
+  };
+}
+
+function parseWorkSection(value: unknown): WorkSection | undefined {
+  if (!isRecord(value) || !Array.isArray(value.items)) return undefined;
+  const items: WorkAgendaItem[] = [];
+  for (const raw of value.items) {
+    if (!isRecord(raw)) continue;
+    const id = asString(raw.id);
+    const title = asString(raw.title);
+    const group = parseWorkGroup(raw.group);
+    if (!id || !title || !group) continue;
+    const kind = raw.kind === "note" ? "note" : raw.kind === "task" ? "task" : undefined;
+    items.push({
+      id,
+      notionPageId: raw.notionPageId === null ? null : (asString(raw.notionPageId) ?? null),
+      date: raw.date === null ? null : (asString(raw.date) ?? null),
+      title,
+      group,
+      time: raw.time === null ? null : (asString(raw.time) ?? null),
+      detail: raw.detail === null ? null : (asString(raw.detail) ?? null),
+      done: typeof raw.done === "boolean" ? raw.done : false,
+      kind,
+    });
+  }
+  return {
+    updatedAt: asString(value.updatedAt) ?? undefined,
+    status: parseStatus(value.status),
+    items,
+  };
+}
+
 export function parseSnapshot(raw: unknown): ParseResult {
   const issues: ValidationIssue[] = [];
   if (!isRecord(raw)) {
@@ -623,6 +781,8 @@ export function parseSnapshot(raw: unknown): ParseResult {
     today,
     schedule,
     money,
+    reminders: parseRemindersSection(raw.reminders),
+    work: parseWorkSection(raw.work),
     config,
   };
 
@@ -635,4 +795,9 @@ export function parseSnapshotJson(text: string): ParseResult {
   } catch {
     return { ok: false, snapshot: null, issues: [issue("$", "Snapshot is not valid JSON")] };
   }
+}
+
+function calendarField(value: unknown): { calendar?: import("./calendar-snapshot").CalendarSnapshot } {
+  const parsed = validateCalendarSnapshot(value);
+  return parsed.ok ? { calendar: parsed.value } : {};
 }

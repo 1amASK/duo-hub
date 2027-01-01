@@ -27,6 +27,20 @@ export interface UpcomingGroups {
   monthlyTotal: number;
 }
 
+export type BillDueStatus = "overdue" | "today" | "tomorrow" | "upcoming";
+
+export function formatReadableDate(iso: string, includeYear = false): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    ...(includeYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  });
+}
+
 export function recentTransactions(items: Transaction[]): Transaction[] {
   return items
     .map((item, index) => ({ item, index }))
@@ -35,11 +49,11 @@ export function recentTransactions(items: Transaction[]): Transaction[] {
     .map(({ item }) => item);
 }
 
-export function historyWindow(history: NetWorthPoint[], fallbackEnd: string): HistoryWindow | null {
+export function historyWindow(history: NetWorthPoint[], fallbackEnd: string, days: number = HISTORY_DAYS): HistoryWindow | null {
   const points = [...history].filter((point) => point.date && Number.isFinite(point.value)).sort((a, b) => a.date.localeCompare(b.date));
   if (points.length === 0) return null;
   const end = points[points.length - 1]?.date ?? fallbackEnd;
-  const start = addIsoDays(end, -(HISTORY_DAYS - 1));
+  const start = addIsoDays(end, -(Math.max(days, 2) - 1));
   const visible = points.filter((point) => point.date >= start && point.date <= end);
   if (visible.length === 0) return null;
   const first = visible[0];
@@ -104,15 +118,59 @@ function monthlyAmount(amount: number, cadence: Cadence | undefined): number {
   }
 }
 
-export function upcomingItems(money: MoneySection): UpcomingItem[] {
-  const bills = money.bills.map((bill) => ({
-    name: bill.name,
-    amount: bill.amount,
-    cadence: bill.cadence,
-    due: bill.due,
-    estimated: bill.estimated === true,
-    approx: false,
-  }));
+function rollForwardCadence(iso: string, cadence: Cadence | undefined): string {
+  if (cadence === "weekly") return addIsoDays(iso, 7);
+  if (cadence === "yearly") {
+    const y = Number(iso.slice(0, 4)) + 1;
+    return `${y}${iso.slice(4)}`;
+  }
+  let y = Number(iso.slice(0, 4));
+  let m = Number(iso.slice(5, 7)) + 1;
+  const d = Number(iso.slice(8, 10));
+  if (m > 12) {
+    m = 1;
+    y += 1;
+  }
+  const maxDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `${y}-${String(m).padStart(2, "0")}-${String(Math.min(d, maxDay)).padStart(2, "0")}`;
+}
+
+function isBillAlreadyPosted(name: string, due: string, transactions: Transaction[]): boolean {
+  const tokens = name.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((t) => t.length >= 3);
+  if (tokens.length === 0) return false;
+  const windowStart = addIsoDays(due, -6);
+  const windowEnd = addIsoDays(due, 6);
+  return transactions.some((tx) => {
+    if (tx.date < windowStart || tx.date > windowEnd) return false;
+    const hay = `${tx.merchant} ${tx.category}`.toLowerCase();
+    return tokens.some((tok) => hay.includes(tok));
+  });
+}
+
+export function billDueStatus(due: string | undefined, today: string): BillDueStatus {
+  if (!due) return "upcoming";
+  const diff = isoDayDiff(today, due);
+  if (diff < 0) return "overdue";
+  if (diff === 0) return "today";
+  if (diff === 1) return "tomorrow";
+  return "upcoming";
+}
+
+export function upcomingItems(money: MoneySection, today?: string): UpcomingItem[] {
+  const bills = money.bills.map((bill) => {
+    let due = bill.due;
+    if (today && due && due < today && isBillAlreadyPosted(bill.name, due, money.transactions)) {
+      due = rollForwardCadence(due, bill.cadence);
+    }
+    return {
+      name: bill.name,
+      amount: bill.amount,
+      cadence: bill.cadence,
+      due,
+      estimated: bill.estimated === true,
+      approx: false,
+    };
+  });
   const seen = new Set(bills.map((bill) => bill.name.toLowerCase()));
   const extras: UpcomingItem[] = money.recurring
     .filter((item) => !seen.has(item.name.toLowerCase()))
@@ -127,7 +185,7 @@ export function upcomingItems(money: MoneySection): UpcomingItem[] {
 }
 
 export function groupUpcoming(money: MoneySection, today: string): UpcomingGroups {
-  const items = upcomingItems(money);
+  const items = upcomingItems(money, today);
   const weekEnd = addIsoDays(today, 6);
   const month = today.slice(0, 7);
   const next7: UpcomingItem[] = [];

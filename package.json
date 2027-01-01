@@ -6,12 +6,13 @@
   "description": "Duo Hub — private single-user PWA for workouts, schedule, and finances.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && npm run build:worker",
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "screenshots": "playwright test e2e/screenshots.spec.ts",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "build:worker": "npx esbuild worker/index.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=dist/_worker.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

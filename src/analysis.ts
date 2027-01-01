@@ -1,5 +1,5 @@
 import { formatAccountBalance, formatMoneyExact } from "./format";
-import { groupUpcoming, historyWindow } from "./money";
+import { formatReadableDate, groupUpcoming, historyWindow } from "./money";
 import { addIsoDays } from "./time";
 import type { Snapshot, Transaction } from "./types";
 
@@ -178,7 +178,7 @@ function netWorthInsight(snapshot: Snapshot): MoneyInsight | null {
   if (money.netWorth.delta !== undefined && money.netWorth.since) {
     return {
       id: "netWorth",
-      text: `Net worth is ${formatAccountBalance(money.netWorth.value)}, ${changeText(money.netWorth.delta)} since ${money.netWorth.since}. The trend is ${trendWord(money.netWorth.delta)}.`,
+      text: `Net worth is ${formatAccountBalance(money.netWorth.value)}, ${changeText(money.netWorth.delta)} since ${formatReadableDate(money.netWorth.since)}. The trend is ${trendWord(money.netWorth.delta)}.`,
     };
   }
   return {
@@ -205,7 +205,7 @@ function chargeInsight(snapshot: Snapshot): MoneyInsight | null {
   const largest = charges.reduce((best, item) => (Math.abs(item.amount) > Math.abs(best.amount) ? item : best));
   return {
     id: "charge",
-    text: `Largest purchase this month: ${largest.merchant}, ${formatMoneyExact(Math.abs(largest.amount))} on ${largest.date}.`,
+    text: `Largest purchase this month: ${largest.merchant}, ${formatMoneyExact(Math.abs(largest.amount))} on ${formatReadableDate(largest.date)}.`,
   };
 }
 

@@ -1,16 +1,18 @@
 # Duo Hub
 
-A private, single-user Progressive Web App for the iPhone Duo Home Screen. It shows **Today**, **Workouts**, **Schedule**, **Money**, and **Settings**. The app is a static shell plus one `snapshot.json` data file and exercise images. The phone only reads; there is no server code in this repo.
+A private, single-user Progressive Web App for a foldable phone Home Screen. It shows **Today**, **Reminders**, **Workouts**, **Schedule**, **Money**, and **Settings**. The static app reads `snapshot.json` and exercise images. A Pages worker adds a D1-backed API for reminders, notes, the sync queue, and small widget and calendar feeds.
 
 ![Duo Hub preview rendered with the sample snapshot](assets/preview.png)
 
-`sample-snapshot.json` is **fake sample data** (schema version 2). Real personal or financial data must never be committed. A deploy injects the real snapshot from outside the repo.
+`sample-snapshot.json` is **fake sample data** (schema version 2), including sample reminders, work agenda items, and glance details. Real personal or financial data must never be committed. A deploy injects the real snapshot from outside the repo.
 
 Hosting is Cloudflare Pages (Direct Upload) behind Cloudflare Access.
 
 ## Features and views
 
-- **Today**: date and day type, weather, the day's workout card, budget pace, an optional glance, reminders, course progress, and a Next up row.
+- **Today**: date and day type, weather, the day's workout card, budget pace, At A Glance bullets with a detail sheet, reminders, course progress, and a Next up row. Weather can refresh from Open-Meteo.
+- **Reminders**: a Today list, the work agenda, notes with nested bullets and a floating notes toolbar, an attachment viewer, and Add Files.
+- Segment timers can play a chime through media audio. Sheets can be dismissed by swiping down. Tapping the current tab scrolls to the top.
 - **Workouts**: workout detail with warm-up and cool-down moves, supersets, finishers, labeled prescriptions, cues, alternates, and exercise pictures.
 - **Schedule**: today and the next days of timed blocks. Each block can have a short `title` and a longer `detail`; the detail opens on tap when folded and shows in the detail pane when unfolded.
 - **Money**: overview analysis, net-worth history, budget lines, accounts (last four digits only), holdings, transactions, and upcoming bills.
@@ -23,7 +25,18 @@ Hosting is Cloudflare Pages (Direct Upload) behind Cloudflare Access.
 - Follows `prefers-color-scheme` unless overridden in Settings.
 - If the snapshot is older than 12 hours a subtle banner appears; after 24 hours it turns amber.
 - If the snapshot request is redirected to a login page, the app shows a **Sign in again** screen.
-- Snapshot schema version 2 adds the newer Today, workout, schedule-detail, and Money fields. Version 1 snapshots still load.
+- Snapshot schema version 2 adds the newer Today, workout, schedule-detail, and Money fields, including `block.detailSections`, `exercise.restSeconds`, `netWorthPoint.estimated`, and `today.glanceItems`. Version 1 snapshots still load.
+
+
+## Architecture
+
+- **Pages app**: Vite build of the static shell, plus `dist/_worker.js` for `/api/*`.
+- **D1**: migrations `0001` through `0004` store notes, agenda edits, reminder checks, the sync outbox, reminder creations, and the latest reminders and calendar snapshots. See [docs/api-and-d1.md](docs/api-and-d1.md).
+- **Queue API**: `GET /api/queue/pending` and `POST /api/queue/ack` let the Mac helper apply reminder changes.
+- **Snapshot endpoints**: `PUT /api/queue/reminders-snapshot` and `PUT /api/queue/calendar-snapshot` store the latest device snapshots.
+- **Widget**: [`widget/`](widget/) is a Scriptable Home Screen widget. It reads `/api/widget.json` with its own Access service token.
+- **Mac helper**: [`mac-helper/`](mac-helper/) syncs Apple Reminders and uploads calendar snapshots.
+- **Access**: the site and API stay behind Cloudflare Access. Deployment identifiers are environment variables, not source. Placeholders are in [`.env.example`](.env.example).
 
 ## Local development
 
@@ -41,6 +54,7 @@ The dev server serves `sample-snapshot.json` at `/snapshot.json`.
 npm test          # unit tests, including a JSON Schema check of the sample
 npm run build     # type-check and build to dist/
 npm run screenshots
+npm run test:e2e   # Playwright end-to-end tests against the sample build
 ```
 
 To preview a different snapshot locally, serve it yourself at `/snapshot.json`; never copy a real snapshot into the repo.

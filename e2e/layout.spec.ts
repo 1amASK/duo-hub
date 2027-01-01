@@ -28,6 +28,8 @@ async function openHub(page: Page, hash: string): Promise<void> {
   await page.clock.install({ time: MORNING });
   await page.goto(`/${hash}`);
   await expect(page.locator("h1").first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(async () => { await document.fonts.ready; });
 }
 
 async function assertNoHorizontalScroll(page: Page): Promise<void> {
@@ -138,8 +140,11 @@ for (const viewport of VIEWPORTS) {
 test("compact rail stays 70px on outer and landscape", async ({ page }) => {
   await page.setViewportSize({ width: 466, height: 678 });
   await openHub(page, "#/today");
-  const outer = await page.locator(".rail").boundingBox();
-  expect(outer?.width).toBeGreaterThanOrEqual(68);
+  await expect.poll(async () => (await page.locator(".rail").boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(68);
+  const outer = await page.waitForFunction(() => {
+    const el = document.querySelector(".rail");
+    return el ? { width: el.getBoundingClientRect().width } : false;
+  }).then((h) => h.jsonValue()) as { width: number };
   expect(outer?.width).toBeLessThanOrEqual(72);
   await expect(page.locator(".tabbar")).toBeHidden();
 
@@ -199,7 +204,7 @@ test("checking a set does not jump scroll to the top", async ({ page }) => {
   });
   const before = await scroller.evaluate((node) => node.scrollTop);
   expect(before).toBeGreaterThan(100);
-  await page.locator("[data-action='toggle-set']").nth(4).click();
+  await page.locator("[data-action='toggle-set']").nth(4).evaluate((node) => (node as HTMLButtonElement).click());
   const after = await scroller.evaluate((node) => node.scrollTop);
   expect(after).toBe(before);
 });
@@ -260,7 +265,7 @@ test("unfolded Today uses list-detail with Weather selected", async ({ page }) =
   await expect(page.locator("[data-today-detail='weather']")).toContainText("Hourly");
   await expect(page.locator("[data-today-detail='weather']")).toContainText("06:00");
   await left.locator("[data-card='budget']").click();
-  await expect(page.locator("[data-today-detail='budget']")).toContainText("Spending by category");
+  await expect(page.locator("[data-today-detail='budget']")).toContainText("Spending By Category");
   await expect(page.locator("[data-today-detail='budget']")).toContainText("Sample groceries");
   await left.locator("[data-card='coursera']").click();
   await expect(page.locator("[data-today-detail='coursera']")).toContainText("Practice quiz");
@@ -273,9 +278,9 @@ test("money right pane follows the segment on unfolded landscape", async ({ page
   await expect(page.locator("[data-money-right='overview']")).toContainText("Generated from your data");
   await page.locator("[data-action='money-view'][data-view='transactions']").click();
   await expect(page.locator("[data-money-right='transactions']")).toContainText("Sample Market");
-  await expect(page.locator(".pane.left")).toContainText("Net worth");
+  await expect(page.locator(".pane.left")).toContainText("Net Worth");
   await page.locator("[data-action='money-view'][data-view='upcoming']").click();
-  await expect(page.locator("[data-money-right='upcoming']")).toContainText("Next 7 days");
+  await expect(page.locator("[data-money-right='upcoming']")).toContainText("Next 7 Days");
   await expect(page.locator("[data-money-right='upcoming']")).toContainText("Sample internet");
   await page.locator("[data-action='money-view'][data-view='accounts']").click();
   await expect(page.locator("[data-money-right='accounts']")).toContainText("Sample TSP");
@@ -341,9 +346,9 @@ test("unfolded Today budget detail does not repeat the budget card", async ({ pa
   await page.setViewportSize({ width: 951, height: 669 });
   await openHub(page, "#/today");
   await page.locator("[data-card='budget']").click();
-  await expect(page.locator(".pane.left .budget-card")).toContainText("March budget");
+  await expect(page.locator(".pane.left .budget-card")).toContainText("March Budget");
   await expect(page.locator("[data-today-detail='budget'] .budget-card")).toHaveCount(0);
-  await expect(page.locator("[data-today-detail='budget']")).toContainText("Spending by category");
+  await expect(page.locator("[data-today-detail='budget']")).toContainText("Spending By Category");
   await expect(page.locator("[data-today-detail='budget']")).toContainText("Daily allowance left");
   await expect(page.locator("[data-today-detail='budget']").getByRole("button", { name: "Open Money" })).toBeVisible();
 });
@@ -370,7 +375,7 @@ test("folded Today weather and budget cards open detail sheets and keep scroll",
   expect(before).toBeGreaterThan(40);
   await page.locator("[data-action='today-sheet'][data-card='budget']").click();
   await expect(page.locator(".today-sheet")).toContainText("Daily allowance left");
-  await expect(page.locator(".today-sheet")).toContainText("Spending by category");
+  await expect(page.locator(".today-sheet")).toContainText("Spending By Category");
   await expect(page.locator(".today-sheet")).toContainText("Sample groceries");
   await expect(page.locator(".today-sheet").getByRole("button", { name: "Open Money" })).toBeVisible();
   await page.locator(".today-sheet [data-action='close-sheet']").click();
@@ -383,11 +388,11 @@ test("folded Today glance and reminders cards open detail sheets", async ({ page
   await page.setViewportSize({ width: 466, height: 678 });
   await openHub(page, "#/today");
   await page.locator("[data-action='today-sheet'][data-card='glance']").click();
-  await expect(page.locator(".today-sheet")).toContainText("Today at a glance");
-  await expect(page.locator(".today-sheet")).toContainText("Sample day. Sample Strength");
+  await expect(page.locator(".today-sheet")).toContainText("Today At A Glance");
+  await expect(page.locator(".today-sheet")).toContainText("Sample Strength from 5:40 to 6:25 AM.");
   await page.locator(".today-sheet [data-action='close-sheet']").click();
   await page.locator("[data-action='today-sheet'][data-card='reminders']").click();
-  await expect(page.locator(".today-sheet")).toContainText("Return the library hold");
+  await expect(page.locator(".today-sheet")).toContainText("Sample: Pay credit card");
   await page.locator(".today-sheet [data-action='close-sheet']").click();
   await expect(page.locator(".today-sheet")).toHaveCount(0);
 });
@@ -397,7 +402,7 @@ test("bad-day minimum sits after warm-up and before the main exercises", async (
   await openHub(page, "#/workouts");
   const order = await page.locator(".ghdr span:first-child, .hdr span:first-child").allTextContents();
   const warmup = order.findIndex((text) => /warm-up/i.test(text));
-  const badDay = order.findIndex((text) => text === "Bad-day minimum");
+  const badDay = order.findIndex((text) => text === "Bad-Day Minimum");
   const main = order.findIndex((text) => text.startsWith("Superset"));
   expect(warmup).toBeGreaterThanOrEqual(0);
   expect(badDay).toBeGreaterThan(warmup);
@@ -429,15 +434,15 @@ test("folded money overview ends with analysis and hides bills and holdings", as
   await openHub(page, "#/money");
   await expect(page.getByRole("button", { name: "Upcoming" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Budget" })).toHaveCount(0);
-  await expect(page.getByText("Brief analysis")).toBeVisible();
+  await expect(page.getByText("Brief Analysis")).toBeVisible();
   await expect(page.getByText("Based on data from")).toBeVisible();
   await expect(page.getByText("See Upcoming")).toBeVisible();
   await expect(page.getByText("Holdings")).toHaveCount(0);
   await expect(page.getByText("Upcoming bills")).toHaveCount(0);
   await expect(page.locator(".spark-ticks")).toContainText("Jan");
   await page.getByRole("button", { name: "Upcoming" }).click();
-  await expect(page.getByText("Next 7 days")).toBeVisible();
-  await expect(page.getByText("This month")).toBeVisible();
+  await expect(page.getByText("Next 7 Days")).toBeVisible();
+  await expect(page.getByText("This Month")).toBeVisible();
   await expect(page.getByText("Later")).toBeVisible();
   await expect(page.locator(".li", { hasText: "Sample insurance" })).toContainText("estimated");
 });

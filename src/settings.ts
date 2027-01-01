@@ -7,6 +7,8 @@ export interface HubSettings {
   haptics: boolean;
   textSize: TextSize;
   defaultTab: DefaultTab;
+  highContrast: boolean;
+  timerSound: boolean;
 }
 
 const DEFAULTS: HubSettings = {
@@ -14,10 +16,12 @@ const DEFAULTS: HubSettings = {
   haptics: true,
   textSize: "default",
   defaultTab: "automatic",
+  highContrast: false,
+  timerSound: true,
 };
 
 function isTab(value: unknown): value is TabId {
-  return value === "today" || value === "workouts" || value === "schedule" || value === "money" || value === "settings";
+  return value === "today" || value === "workouts" || value === "schedule" || value === "reminders" || value === "money" || value === "settings";
 }
 
 export function readSettings(): HubSettings {
@@ -36,6 +40,8 @@ export function readSettings(): HubSettings {
       haptics: parsed.haptics !== false,
       textSize: parsed.textSize === "large" || parsed.textSize === "xlarge" ? parsed.textSize : "default",
       defaultTab: parsed.defaultTab === "automatic" || isTab(parsed.defaultTab) ? parsed.defaultTab : "automatic",
+      highContrast: parsed.highContrast === true,
+      timerSound: parsed.timerSound !== false,
     };
   } catch {
     return { ...DEFAULTS };
@@ -49,6 +55,10 @@ export function writeSettings(settings: HubSettings): void {
 
 export function applyTextSize(size: TextSize): void {
   document.documentElement.dataset.textSize = size;
+}
+
+export function applyHighContrast(enabled: boolean): void {
+  document.documentElement.dataset.contrast = enabled ? "high" : "default";
 }
 
 export function hapticCheck(enabled: boolean): void {
