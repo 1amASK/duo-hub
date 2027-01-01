@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+deploy-staging/
+
+# Environment files (keep the placeholder example)
+.env
+.env.*
+!.env.example
+
+# Real snapshots and private data: never commit these.
+# Only the fake sample-snapshot.json belongs in git.
+snapshot.json
+snapshot*.json
+!sample-snapshot.json
+public/snapshot.json
+public/snapshot*.json
+data/
+data/private/
+staged-snapshot/
+private/
+*.real.json
+
+# Test and tool output
+playwright-report/
+test-results/
+*.local
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

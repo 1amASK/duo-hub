@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-01T07:05:00-08:00",
+  "timezone": "America/Los_Angeles",
+  "today": {
+    "date": "2027-01-01",
+    "dayType": "Sample day",
+    "note": "Sample data only",
+    "workout": {
+      "name": "Sample Strength",
+      "window": "07:15–08:00",
+      "focus": "Upper body + core",
+      "chips": [
+        {
+          "label": "Time",
+          "value": "40–45 min"
+        },
+        {
+          "label": "Rounds",
+          "value": "3 per superset"
+        }
+      ],
+      "warmup": "5 min",
+      "cooldown": "5 min",
+      "sourceNote": "Sample plan",
+      "supersets": [
+        {
+          "title": "Superset 1 · Chest + Upper Back",
+          "rounds": 3,
+          "restSec": 60,
+          "exercises": [
+            {
+              "name": "Push-ups",
+              "image": "img/push-up.svg",
+              "lines": [
+                "Sets: 3 · Reps: 10"
+              ],
+              "alt": "DB floor fly · Sets: 3 · Reps: 12 · Weight: 10 lb each"
+            },
+            {
+              "name": "Bent-over DB row",
+              "image": "img/db-row.svg",
+              "lines": [
+                "Sets: 3 · Reps: 10 · Weight: 15 lb each"
+              ],
+              "alt": null
+            },
+            {
+              "name": "Rear-delt fly",
+              "image": "img/rear-delt-fly.svg",
+              "lines": [
+                "Sets: 3 · Reps: 15 · Weight: 5 lb each"
+              ],
+              "alt": null
+            }
+          ]
+        },
+        {
+          "title": "Superset 2 · Legs + Core",
+          "rounds": 3,
+          "restSec": 60,
+          "exercises": [
+            {
+              "name": "Reverse lunge",
+              "image": "img/reverse-lunge.svg",
+              "lines": [
+                "Sets: 3 · Reps: 10 per leg · Weight: 10 lb each"
+              ],
+              "alt": "Bodyweight squat · Sets: 3 · Reps: 12"
+            },
+            {
+              "name": "DB floor hip thrust",
+              "image": "img/hip-thrust.svg",
+              "lines": [
+                "Sets: 3 · Reps: 12 · Weight: 15 lb, one DB across hips"
+              ],
+              "alt": null
+            },
+            {
+              "name": "Side plank",
+              "image": "img/side-plank.svg",
+              "lines": [
+                "Sets: 3 · Time: 20 sec per side"
+              ],
+              "alt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "schedule": {
+    "days": [
+      {
+        "date": "2027-01-01",
+        "blocks": [
+          {
+            "start": "06:00",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep"
+          },
+          {
+            "start": "07:15",
+            "end": "08:00",
+            "label": "Sample Strength",
+            "kind": "workout"
+          },
+          {
+            "start": "08:30",
+            "end": "09:00",
+            "label": "Breakfast",
+            "kind": "meal"
+          },
+          {
+            "start": "10:00",
+            "end": "12:00",
+            "label": "Errands",
+            "kind": "other"
+          },
+          {
+            "start": "12:30",
+            "end": "13:00",
+            "label": "Lunch",
+            "kind": "meal"
+          },
+          {
+            "start": "14:00",
+            "end": "16:00",
+            "label": "Reading",
+            "kind": "rest"
+          },
+          {
+            "start": "18:30",
+            "end": "19:15",
+            "label": "Dinner",
+            "kind": "meal"
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "label": "Wind-down",
+            "kind": "sleep"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-02",
+        "blocks": [
+          {
+            "start": "06:00",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep"
+          },
+          {
+            "start": "07:15",
+            "end": "08:00",
+            "label": "Sample Cardio",
+            "kind": "workout"
+          },
+          {
+            "start": "08:30",
+            "end": "09:00",
+            "label": "Breakfast",
+            "kind": "meal"
+          },
+          {
+            "start": "12:30",
+            "end": "13:00",
+            "label": "Lunch",
+            "kind": "meal"
+          },
+          {
+            "start": "18:30",
+            "end": "19:15",
+            "label": "Dinner",
+            "kind": "meal"
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "label": "Wind-down",
+            "kind": "sleep"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-03",
+        "blocks": [
+          {
+            "start": "07:30",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep"
+          },
+          {
+            "start": "09:00",
+            "end": "10:00",
+            "label": "Easy walk",
+            "kind": "workout"
+          },
+          {
+            "start": "12:30",
+            "end": "13:00",
+            "label": "Lunch",
+            "kind": "meal"
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "label": "Wind-down",
+            "kind": "sleep"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-04",
+        "blocks": [
+          {
+            "start": "06:45",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep"
+          },
+          {
+            "start": "07:00",
+            "end": "07:45",
+            "label": "Sample Strength",
+            "kind": "workout"
+          },
+          {
+            "start": "09:00",
+            "end": "17:00",
+            "label": "Work",
+            "kind": "other"
+          },
+          {
+            "start": "18:30",
+            "end": "19:15",
+            "label": "Dinner",
+            "kind": "meal"
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "label": "Wind-down",
+            "kind": "sleep"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-05",
+        "blocks": [
+          {
+            "start": "06:45",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep"
+          },
+          {
+            "start": "07:00",
+            "end": "07:45",
+            "label": "Sample Cardio",
+            "kind": "workout"
+          },
+          {
+            "start": "09:00",
+            "end": "17:00",
+            "label": "Work",
+            "kind": "other"
+          },
+          {
+            "start": "18:30",
+            "end": "19:15",
+            "label": "Dinner",
+            "kind": "meal"
+          },
+          {
+            "start": "21:30",
+            "end": "22:00",
+            "label": "Wind-down",
+            "kind": "sleep"
+          }
+        ]
+      }
+    ]
+  },
+  "money": {
+    "month": "2027-01",
+    "updatedAt": "2027-01-01T07:00:00-08:00",
+    "spent": 0,
+    "target": 900,
+    "cap": 1100,
+    "projected": 640,
+    "paceStatus": "on_track",
+    "paceLabel": "On track · under $1,100 cap",
+    "paceDetail": "Bills only · Day 1 of 31 · Target $900",
+    "dayOfMonth": 1,
+    "daysInMonth": 31,
+    "recurringMonthly": 640,
+    "lines": [
+      {
+        "name": "Transport",
+        "spent": 0,
+        "budget": 300
+      },
+      {
+        "name": "Utilities & subscriptions",
+        "spent": 0,
+        "budget": 150
+      },
+      {
+        "name": "Groceries",
+        "spent": 0,
+        "budget": 250
+      },
+      {
+        "name": "Household",
+        "spent": 0,
+        "budget": 100
+      },
+      {
+        "name": "Fun",
+        "spent": 0,
+        "budget": 60
+      },
+      {
+        "name": "Other",
+        "spent": 0,
+        "budget": 40
+      }
+    ],
+    "accounts": [
+      {
+        "label": "Checking",
+        "last4": "0001",
+        "balance": 1500,
+        "asOf": null
+      },
+      {
+        "label": "Savings",
+        "last4": "0002",
+        "balance": 4000,
+        "asOf": null
+      },
+      {
+        "label": "Brokerage",
+        "last4": "0003",
+        "balance": 6000,
+        "asOf": null
+      },
+      {
+        "label": "Credit card",
+        "last4": null,
+        "balance": 25,
+        "asOf": null
+      }
+    ],
+    "recurring": [
+      {
+        "name": "Car payment",
+        "amount": 320,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Car insurance",
+        "amount": 140,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Internet",
+        "amount": 55,
+        "cadence": "monthly",
+        "approx": true
+      },
+      {
+        "name": "Phone",
+        "amount": 25,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Streaming",
+        "amount": 12,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Cloud storage",
+        "amount": 3,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Gym",
+        "amount": 20,
+        "cadence": "monthly"
+      }
+    ]
+  },
+  "config": {
+    "chatUrl": ""
+  }
+}
