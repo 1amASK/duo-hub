@@ -19,12 +19,12 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - name: Unit tests (includes JSON Schema check of the sample snapshot)
         run: npm test
       - name: Type-check and build
         run: npm run build
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
       - name: End-to-end tests
         run: npm run test:e2e
       - name: Shell scripts parse
