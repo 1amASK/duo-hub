@@ -16,6 +16,7 @@ deploy-staging/
 snapshot.json
 snapshot*.json
 !sample-snapshot.json
+!schema/snapshot.schema.json
 public/snapshot.json
 public/snapshot*.json
 data/
