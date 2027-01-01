@@ -1,25 +1,29 @@
 # Duo Hub
 
-A private, single-user Progressive Web App for the iPhone Duo Home Screen. It shows **Today**, **Workouts**, **Schedule**, **Money**, and **Chat** (which also holds the appearance setting). The app is a static shell plus one `snapshot.json` data file and exercise images. The phone only reads; there is no server code in this repo.
+A private, single-user Progressive Web App for the iPhone Duo Home Screen. It shows **Today**, **Workouts**, **Schedule**, **Money**, and **Settings**. The app is a static shell plus one `snapshot.json` data file and exercise images. The phone only reads; there is no server code in this repo.
 
 ![Duo Hub preview rendered with the sample snapshot](assets/preview.png)
 
-`sample-snapshot.json` is **fake sample data**. Real personal or financial data must never be committed. A deploy injects the real snapshot from outside the repo.
+`sample-snapshot.json` is **fake sample data** (schema version 2). Real personal or financial data must never be committed. A deploy injects the real snapshot from outside the repo.
 
 Hosting is Cloudflare Pages (Direct Upload) behind Cloudflare Access.
 
 ## Features and views
 
-- **Today**: date and day type, the day's workout card, a budget-pace ring, and today's schedule with finished blocks struck through and the next block highlighted.
-- **Workouts**: the workout detail, with supersets, rounds, rest, labeled prescriptions, alternates, and exercise pictures.
-- **Schedule**: today and the next six days of timed blocks.
-- **Money**: spent versus budget, projected month end, pace status, recurring bills, budget lines, and accounts (last four digits only).
-- **Chat**: opens the link stored in `config.chatUrl`, and offers a System / Light / Dark appearance override stored locally.
-- Layout switches by width, not by detecting the fold: under 700 CSS px it uses a single pane and a floating capsule tab bar; at 700 CSS px and up it uses a translucent sidebar and two panes.
+- **Today**: date and day type, weather, the day's workout card, budget pace, an optional glance, reminders, course progress, and a Next up row.
+- **Workouts**: workout detail with warm-up and cool-down moves, supersets, finishers, labeled prescriptions, cues, alternates, and exercise pictures.
+- **Schedule**: today and the next days of timed blocks. Each block can have a short `title` and a longer `detail`; the detail opens on tap when folded and shows in the detail pane when unfolded.
+- **Money**: overview analysis, net-worth history, budget lines, accounts (last four digits only), holdings, transactions, and upcoming bills.
+- **Settings**: appearance (System / Light / Dark), haptics, text size, default tab, freshness stamps, a link to open Grok, and sign-out help.
+- Layout switches by width and orientation, not by detecting the fold:
+  - Folded outer display, and unfolded landscape: a compact Liquid Glass rail on the right edge.
+  - Unfolded portrait: a compact horizontal Liquid Glass tab bar at the bottom.
+  - Landscape at 700 CSS px and up: each tab uses its own list-detail split.
 - Safe-area insets, `viewport-fit=cover`, and `100dvh` support the outer and inner displays in both orientations.
-- Follows `prefers-color-scheme` unless overridden.
+- Follows `prefers-color-scheme` unless overridden in Settings.
 - If the snapshot is older than 12 hours a subtle banner appears; after 24 hours it turns amber.
 - If the snapshot request is redirected to a login page, the app shows a **Sign in again** screen.
+- Snapshot schema version 2 adds the newer Today, workout, schedule-detail, and Money fields. Version 1 snapshots still load.
 
 ## Local development
 
@@ -57,6 +61,13 @@ The app validates the snapshot at load and fails soft: usable sections still ren
    ```
 
    `staged-snapshot/` is git-ignored. Install `jsonschema` for full schema validation; without it the script runs a basic structural check.
+   To fill the optional schedule `title` and `detail` fields on a snapshot that only has `label`, run the generic helper:
+
+   ```bash
+   python3 scripts/schedule_details.py --snapshot staged-snapshot/snapshot.json --out staged-snapshot/snapshot.json
+   ```
+
+   It derives a short title from each label, uses the label as the detail, and removes "details below" style references. An optional `--details` JSON file can supply titles and details per block.
 3. Deploy it with `scripts/deploy.sh` or `scripts/publish.sh` (below). Both copy the snapshot into the upload as `snapshot.json` and the images into `img/`.
 
 ## One-time Cloudflare setup

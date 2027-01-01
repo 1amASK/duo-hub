@@ -2,15 +2,15 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://duo-hub.local/schema/snapshot.schema.json",
   "title": "Duo Hub snapshot",
-  "description": "Versioned read-only snapshot served to the Duo Hub PWA. schemaVersion 1.",
+  "description": "Versioned read-only snapshot served to the Duo Hub PWA. schemaVersion 1 or 2. Version 2 adds richer workout, Today, and Money fields. Missing v2 fields hide those sections.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "generatedAt", "today", "schedule", "money", "config"],
   "properties": {
     "schemaVersion": {
       "type": "integer",
-      "const": 1,
-      "description": "Snapshot schema version. The app understands version 1."
+      "enum": [1, 2],
+      "description": "Snapshot schema version. The app understands versions 1 and 2."
     },
     "generatedAt": {
       "type": "string",
@@ -22,6 +22,7 @@
       "const": "America/Los_Angeles",
       "description": "All civil times in the snapshot are interpreted in this zone."
     },
+    "freshness": { "$ref": "#/$defs/freshness" },
     "today": { "$ref": "#/$defs/today" },
     "schedule": { "$ref": "#/$defs/schedule" },
     "money": { "$ref": "#/$defs/money" },
@@ -36,6 +37,16 @@
       "type": "string",
       "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
     },
+    "freshness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "workout": { "type": "string" },
+        "schedule": { "type": "string" },
+        "money": { "type": "string" },
+        "tsp": { "type": "string" }
+      }
+    },
     "today": {
       "type": "object",
       "additionalProperties": false,
@@ -44,13 +55,89 @@
         "date": { "$ref": "#/$defs/isoDate" },
         "dayType": {
           "type": "string",
-          "description": "Short day label, e.g. Day off or Work day."
+          "description": "Short day label, e.g. Sample day."
         },
         "note": {
           "type": "string",
           "description": "Optional holiday or day note shown next to the Updated stamp."
         },
+        "glance": { "type": "string" },
+        "coursera": { "$ref": "#/$defs/coursera" },
+        "reminders": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reminder" }
+        },
+        "weather": { "$ref": "#/$defs/weather" },
         "workout": { "$ref": "#/$defs/workout" }
+      }
+    },
+    "coursera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course"],
+      "properties": {
+        "course": { "type": "string" },
+        "percent": { "type": "number" },
+        "module": { "type": "string" },
+        "nextLesson": { "type": "string" },
+        "challenges": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["title"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "name": { "type": "string" },
+                  "label": { "type": "string" },
+                  "due": { "type": "string" },
+                  "dueDate": { "type": "string" }
+                }
+              }
+            ]
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "reminder": {
+      "anyOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title"],
+          "properties": {
+            "title": { "type": "string" },
+            "detail": { "type": "string" },
+            "kind": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "weather": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "high": { "type": "string" },
+        "low": { "type": "string" },
+        "summary": { "type": "string" },
+        "hourly": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["time", "temp"],
+            "properties": {
+              "time": { "type": "string" },
+              "temp": { "type": "string" },
+              "summary": { "type": "string" }
+            }
+          }
+        }
       }
     },
     "workout": {
@@ -68,15 +155,42 @@
           "type": "array",
           "items": { "$ref": "#/$defs/chip" }
         },
-        "warmup": { "type": "string" },
-        "cooldown": { "type": "string" },
+        "warmup": {
+          "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/moveBlock" }]
+        },
+        "cooldown": {
+          "anyOf": [{ "type": "string" }, { "$ref": "#/$defs/moveBlock" }]
+        },
         "sourceNote": {
           "type": "string",
-          "description": "Optional source line, e.g. From the morning plan."
+          "description": "Optional source line, e.g. From sample morning file."
+        },
+        "order": { "type": "string" },
+        "equipment": { "type": "string" },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "badDay": { "type": "string" },
+        "finishers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/exercise" }
         },
         "supersets": {
           "type": "array",
           "items": { "$ref": "#/$defs/superset" }
+        }
+      }
+    },
+    "moveBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "time": { "type": "string" },
+        "moves": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/exercise" }
         }
       }
     },
@@ -106,7 +220,7 @@
     "exercise": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "lines"],
+      "required": ["name"],
       "properties": {
         "name": { "type": "string" },
         "image": {
@@ -122,6 +236,22 @@
         "alt": {
           "type": ["string", "null"],
           "description": "Optional alternate movement, already labeled."
+        },
+        "rest": { "type": "string" },
+        "tempo": { "type": "string" },
+        "alternatives": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pictureNote": { "type": "string" },
+        "cues": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "setup": { "type": "string" },
+            "move": { "type": "string" },
+            "avoid": { "type": "string" }
+          }
         }
       }
     },
@@ -158,7 +288,9 @@
           "anyOf": [{ "$ref": "#/$defs/hhmm" }, { "type": "null" }],
           "description": "End time. Omit or null for a point-in-time marker such as Wake."
         },
-        "label": { "type": "string" },
+        "label": { "type": "string", "description": "Full block text. Used when title is missing." },
+        "title": { "type": "string", "description": "Short list title, a few words." },
+        "detail": { "type": "string", "description": "Long description shown on tap or in the detail pane." },
         "kind": {
           "type": "string",
           "description": "Optional category: workout, meal, rest, sleep, other."
@@ -212,7 +344,118 @@
         "recurring": {
           "type": "array",
           "items": { "$ref": "#/$defs/recurring" }
+        },
+        "netWorth": { "$ref": "#/$defs/netWorth" },
+        "history": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/netWorthPoint" }
+        },
+        "transactions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transaction" }
+        },
+        "bills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/bill" }
+        },
+        "holdings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/holding" }
+        },
+        "tsp": { "$ref": "#/$defs/tsp" },
+        "pace": { "$ref": "#/$defs/pace" },
+        "assets": { "type": "number" },
+        "liabilities": { "type": "number" }
+      }
+    },
+    "netWorth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "value": { "type": "number" },
+        "delta": { "type": "number" },
+        "since": { "type": "string" },
+        "trendNote": { "type": "string" }
+      }
+    },
+    "netWorthPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "value"],
+      "properties": {
+        "date": { "type": "string" },
+        "value": { "type": "number" }
+      }
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "merchant", "category", "amount"],
+      "properties": {
+        "date": { "$ref": "#/$defs/isoDate" },
+        "merchant": { "type": "string" },
+        "category": { "type": "string" },
+        "accountLast4": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}$"
+        },
+        "amount": { "type": "number" },
+        "pending": { "type": "boolean" }
+      }
+    },
+    "bill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "amount", "due"],
+      "properties": {
+        "name": { "type": "string" },
+        "amount": { "type": "number" },
+        "due": { "type": "string" },
+        "cadence": {
+          "type": "string",
+          "enum": ["weekly", "monthly", "yearly"]
+        },
+        "estimated": { "type": "boolean" }
+      }
+    },
+    "holding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value"],
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "number" },
+        "accountLast4": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}$"
         }
+      }
+    },
+    "tsp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["balance", "asOf"],
+      "properties": {
+        "balance": { "type": "number" },
+        "asOf": { "type": "string" },
+        "name": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "pace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "projected"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["on_track", "watch", "over"]
+        },
+        "projected": { "type": "number" },
+        "label": { "type": "string" },
+        "detail": { "type": "string" },
+        "previousClose": { "type": "string" }
       }
     },
     "budgetLine": {
@@ -240,7 +483,8 @@
         "asOf": {
           "type": ["string", "null"],
           "description": "Optional as-of date or label, used for infrequently refreshed accounts."
-        }
+        },
+        "group": { "type": "string" }
       }
     },
     "recurring": {
@@ -264,7 +508,7 @@
       "properties": {
         "chatUrl": {
           "type": "string",
-          "description": "Chat button URL. Empty string when unset. Do not invent deep links."
+          "description": "Legacy chat URL. Empty string when unset. Settings opens Grok at https://grok.com/."
         }
       }
     }

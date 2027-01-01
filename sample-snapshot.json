@@ -1,88 +1,336 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2027-01-01T07:05:00-08:00",
+  "schemaVersion": 2,
+  "generatedAt": "2027-03-18T05:12:00-07:00",
   "timezone": "America/Los_Angeles",
+  "freshness": {
+    "workout": "2027-03-18T05:05:00-07:00",
+    "schedule": "2027-03-18T06:40:00-07:00",
+    "money": "2027-03-17T19:05:00-07:00",
+    "tsp": "2027-02-26"
+  },
   "today": {
-    "date": "2027-01-01",
+    "date": "2027-03-18",
     "dayType": "Sample day",
-    "note": "Sample data only",
+    "note": "Invented demo day",
+    "glance": "Sample day. Sample Strength is 05:40–06:25. Optional 20-minute review of the sample course. Reminder: return the library hold.",
+    "weather": {
+      "high": "68°",
+      "low": "51°",
+      "summary": "Mostly cloudy",
+      "hourly": [
+        {
+          "time": "06:00",
+          "temp": "52°",
+          "summary": "Mostly cloudy"
+        },
+        {
+          "time": "09:00",
+          "temp": "58°",
+          "summary": "Mostly cloudy"
+        },
+        {
+          "time": "12:00",
+          "temp": "66°",
+          "summary": "Partly cloudy"
+        },
+        {
+          "time": "15:00",
+          "temp": "68°",
+          "summary": "Partly cloudy"
+        },
+        {
+          "time": "18:00",
+          "temp": "61°",
+          "summary": "Mostly cloudy"
+        }
+      ]
+    },
+    "coursera": {
+      "course": "Sample Analytics Course",
+      "percent": 42,
+      "module": "Module 3 · Tables",
+      "nextLesson": "Joining two sample tables",
+      "challenges": [
+        {
+          "title": "Practice quiz",
+          "due": "2027-03-16"
+        },
+        {
+          "title": "Optional lab",
+          "due": "2027-03-18"
+        },
+        {
+          "title": "Sample reading",
+          "due": "2027-03-24"
+        }
+      ],
+      "note": "At most 1 module a day."
+    },
+    "reminders": [
+      {
+        "title": "Return the library hold",
+        "detail": "Due this afternoon",
+        "kind": "calendar"
+      },
+      {
+        "title": "Sample card payment",
+        "detail": "Minimum $25 due today",
+        "kind": "bill"
+      },
+      {
+        "title": "Check the sample mailbox",
+        "kind": "alert"
+      }
+    ],
     "workout": {
       "name": "Sample Strength",
-      "window": "07:15–08:00",
-      "focus": "Upper body + core",
+      "window": "05:40–06:25",
+      "focus": "Push / Pull + Legs / Carry",
       "chips": [
         {
           "label": "Time",
-          "value": "40–45 min"
+          "value": "42–45 min"
         },
         {
           "label": "Rounds",
           "value": "3 per superset"
         }
       ],
-      "warmup": "5 min",
-      "cooldown": "5 min",
-      "sourceNote": "Sample plan",
+      "order": "Warm-up → Superset 1 → Superset 2 → Finisher → Cool-down",
+      "equipment": "Two sample dumbbells and a mat",
+      "sourceNote": "From sample morning file",
+      "notes": [
+        "Keep the labeled numbers as written.",
+        "Stop a set if form breaks."
+      ],
+      "badDay": "Do one round of each superset and skip the finisher.",
+      "warmup": {
+        "title": "Warm-up",
+        "time": "6 min",
+        "moves": [
+          {
+            "name": "Sample march in place",
+            "image": null,
+            "lines": [
+              "Time: 45 sec"
+            ],
+            "cues": {
+              "setup": "Stand tall with feet under hips.",
+              "move": "March with an easy arm swing.",
+              "avoid": "Locking the knees."
+            }
+          },
+          {
+            "name": "Sample calf raise",
+            "image": null,
+            "lines": [
+              "Reps: 10"
+            ],
+            "cues": {
+              "setup": "Stand tall, feet under hips.",
+              "move": "Rise onto the balls of the feet, then lower.",
+              "avoid": "Rolling the ankles out."
+            }
+          },
+          {
+            "name": "Sample arm circles",
+            "image": null,
+            "lines": [
+              "Reps: 8 each way"
+            ],
+            "cues": {
+              "setup": "Stand tall, arms out to the sides.",
+              "move": "Draw slow circles, then reverse.",
+              "avoid": "Shrugging the shoulders."
+            }
+          },
+          {
+            "name": "Sample bodyweight squat",
+            "image": "img/reverse-lunge.svg",
+            "lines": [
+              "Reps: 8"
+            ],
+            "cues": {
+              "setup": "Feet about shoulder width.",
+              "move": "Sit down and stand up with the chest tall.",
+              "avoid": "Knees caving in."
+            }
+          }
+        ]
+      },
+      "cooldown": {
+        "title": "Cool-down",
+        "time": "5 min",
+        "moves": [
+          {
+            "name": "Sample chest stretch",
+            "image": null,
+            "lines": [
+              "Time: 30 sec each side"
+            ],
+            "cues": {
+              "setup": "Forearm on a wall, elbow at shoulder height.",
+              "move": "Turn the chest away until a light stretch.",
+              "avoid": "Forcing the shoulder forward."
+            }
+          },
+          {
+            "name": "Sample hip flexor stretch",
+            "image": "img/reverse-lunge.svg",
+            "lines": [
+              "Time: 30 sec each side"
+            ],
+            "cues": {
+              "setup": "Half-kneeling, back knee down.",
+              "move": "Shift the hips forward a little.",
+              "avoid": "Arching the lower back."
+            }
+          }
+        ]
+      },
+      "finishers": [
+        {
+          "name": "Sample jump rope",
+          "image": null,
+          "lines": [
+            "Time: 40 sec"
+          ],
+          "cues": {
+            "setup": "Hold the handles at hip height.",
+            "move": "Turn the rope with the wrists and hop lightly.",
+            "avoid": "Jumping too high."
+          }
+        },
+        {
+          "name": "Sample suitcase carry",
+          "image": null,
+          "lines": [
+            "Sets: 3 · Distance: 20 m · Weight: 25 lb one hand"
+          ],
+          "rest": "30 sec after each round",
+          "alternatives": [
+            "Sample farmer hold · Sets: 3 · Time: 20 sec · Weight: 25 lb each"
+          ],
+          "cues": {
+            "setup": "Hold one dumbbell at the side, ribs stacked.",
+            "move": "Walk tall without leaning.",
+            "avoid": "Hiking the loaded shoulder."
+          }
+        }
+      ],
       "supersets": [
         {
-          "title": "Superset 1 · Chest + Upper Back",
+          "title": "Superset 1 · Push + Pull",
           "rounds": 3,
-          "restSec": 60,
+          "restSec": 40,
           "exercises": [
             {
-              "name": "Push-ups",
+              "name": "Sample incline press",
               "image": "img/push-up.svg",
               "lines": [
-                "Sets: 3 · Reps: 10"
+                "Sets: 3 · Reps: 8 · Weight: 20 lb each"
               ],
-              "alt": "DB floor fly · Sets: 3 · Reps: 12 · Weight: 10 lb each"
+              "rest": "40 sec after each round",
+              "tempo": "lower 2 sec",
+              "alternatives": [
+                "Sample floor press · Sets: 3 · Reps: 10 · Weight: 20 lb each"
+              ],
+              "pictureNote": "Closest sample picture from the demo library.",
+              "cues": {
+                "setup": "Lie back with dumbbells over the chest, wrists stacked.",
+                "move": "Press up and slightly in, then lower with control.",
+                "avoid": "Flaring the elbows straight out."
+              }
             },
             {
-              "name": "Bent-over DB row",
+              "name": "Sample seated row",
               "image": "img/db-row.svg",
               "lines": [
-                "Sets: 3 · Reps: 10 · Weight: 15 lb each"
+                "Sets: 3 · Reps: 10 · Weight: 25 lb each",
+                "Rest: 40 sec after each round"
               ],
-              "alt": null
+              "rest": "40 sec after each round",
+              "tempo": "pause 1 sec",
+              "alternatives": [
+                "Sample band row · Sets: 3 · Reps: 12"
+              ],
+              "cues": {
+                "setup": "Sit tall, arms long, shoulders down.",
+                "move": "Pull the elbows back and squeeze the shoulder blades.",
+                "avoid": "Rounding the upper back."
+              }
             },
             {
-              "name": "Rear-delt fly",
+              "name": "Sample reverse fly",
               "image": "img/rear-delt-fly.svg",
               "lines": [
-                "Sets: 3 · Reps: 15 · Weight: 5 lb each"
+                "Sets: 3 · Reps: 12 · Weight: 10 lb each"
               ],
-              "alt": null
+              "rest": "40 sec after each round",
+              "alternatives": [
+                "Sample band pull-apart · Sets: 3 · Reps: 15"
+              ],
+              "cues": {
+                "setup": "Hinge slightly, dumbbells hanging under the shoulders.",
+                "move": "Raise the arms out to the sides with soft elbows.",
+                "avoid": "Swinging the weights up."
+              }
             }
           ]
         },
         {
           "title": "Superset 2 · Legs + Core",
           "rounds": 3,
-          "restSec": 60,
+          "restSec": 40,
           "exercises": [
             {
-              "name": "Reverse lunge",
+              "name": "Sample goblet squat",
               "image": "img/reverse-lunge.svg",
               "lines": [
-                "Sets: 3 · Reps: 10 per leg · Weight: 10 lb each"
+                "Sets: 3 · Reps: 8 · Weight: 25 lb"
               ],
-              "alt": "Bodyweight squat · Sets: 3 · Reps: 12"
+              "rest": "40 sec after each round",
+              "tempo": "lower 3 sec",
+              "alternatives": [
+                "Sample box squat · Sets: 3 · Reps: 8 · Weight: 25 lb"
+              ],
+              "cues": {
+                "setup": "Hold one dumbbell at the chest, feet about shoulder width.",
+                "move": "Sit down between the heels and stand up.",
+                "avoid": "Heels lifting off the floor."
+              }
             },
             {
-              "name": "DB floor hip thrust",
+              "name": "Sample glute bridge",
               "image": "img/hip-thrust.svg",
               "lines": [
-                "Sets: 3 · Reps: 12 · Weight: 15 lb, one DB across hips"
+                "Sets: 3 · Reps: 10 · Weight: 25 lb across hips"
               ],
-              "alt": null
+              "rest": "40 sec after each round",
+              "alternatives": [
+                "Sample bodyweight bridge · Sets: 3 · Reps: 12"
+              ],
+              "cues": {
+                "setup": "Lie on the back, feet flat, dumbbell across the hips.",
+                "move": "Drive through the heels until the hips are level.",
+                "avoid": "Overarching the lower back at the top."
+              }
             },
             {
-              "name": "Side plank",
+              "name": "Sample side plank",
               "image": "img/side-plank.svg",
               "lines": [
                 "Sets: 3 · Time: 20 sec per side"
               ],
-              "alt": null
+              "rest": "40 sec after each round",
+              "alternatives": [
+                "Sample dead bug · Sets: 3 · Reps: 8 per side"
+              ],
+              "cues": {
+                "setup": "Elbow under the shoulder, feet stacked or staggered.",
+                "move": "Lift the hips into a straight line.",
+                "avoid": "Letting the hips sag."
+              }
             }
           ]
         }
@@ -92,306 +340,648 @@
   "schedule": {
     "days": [
       {
-        "date": "2027-01-01",
+        "date": "2027-03-18",
+        "blocks": [
+          {
+            "start": "05:20",
+            "end": null,
+            "label": "Wake",
+            "detail": "Sample morning start: water, then get moving.",
+            "kind": "sleep",
+            "title": "Wake"
+          },
+          {
+            "start": "05:40",
+            "end": "06:25",
+            "label": "Sample Strength",
+            "detail": "Push, pull, legs, and carry work for the sample session.",
+            "kind": "workout",
+            "title": "Sample Strength"
+          },
+          {
+            "start": "06:25",
+            "end": "07:10",
+            "label": "Breakfast",
+            "detail": "Sample oatmeal, fruit, and coffee.",
+            "kind": "meal",
+            "title": "Breakfast"
+          },
+          {
+            "start": "07:10",
+            "end": "09:00",
+            "label": "Study block",
+            "detail": "Sample course review: tables, joins, and one practice quiz.",
+            "kind": "other",
+            "title": "Study block"
+          },
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "label": "Project work",
+            "detail": "Sample focus block for the invented project list.",
+            "kind": "other",
+            "title": "Project work"
+          },
+          {
+            "start": "12:00",
+            "end": "13:00",
+            "label": "Lunch",
+            "detail": "Sample midday meal away from the desk.",
+            "kind": "meal",
+            "title": "Lunch"
+          },
+          {
+            "start": "13:00",
+            "end": "17:00",
+            "label": "Errands / rest",
+            "detail": "Sample afternoon errands, then a short rest.",
+            "kind": "rest",
+            "title": "Errands / rest"
+          },
+          {
+            "start": "17:00",
+            "end": "18:00",
+            "label": "Dinner",
+            "detail": "Sample evening meal.",
+            "kind": "meal",
+            "title": "Dinner"
+          },
+          {
+            "start": "18:00",
+            "end": "21:00",
+            "label": "Evening rest",
+            "detail": "Sample evening wind-down before the night block.",
+            "kind": "rest",
+            "title": "Evening rest"
+          },
+          {
+            "start": "21:05",
+            "end": "21:20",
+            "label": "Sample payday check · review sample balances",
+            "detail": "Look over the sample checking and card balances.",
+            "kind": "other"
+          },
+          {
+            "start": "21:30",
+            "end": "22:15",
+            "label": "Wind-down",
+            "detail": "Sample night routine and lights out.",
+            "kind": "sleep",
+            "title": "Wind-down"
+          }
+        ]
+      },
+      {
+        "date": "2027-03-19",
+        "blocks": [
+          {
+            "start": "05:20",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
+          },
+          {
+            "start": "05:40",
+            "end": "06:25",
+            "label": "Sample Mobility",
+            "kind": "workout",
+            "title": "Sample Mobility",
+            "detail": "Sample mobility session: hips, shoulders, and easy carries."
+          },
+          {
+            "start": "07:10",
+            "end": "09:00",
+            "label": "Study block",
+            "kind": "other",
+            "title": "Study block",
+            "detail": "Sample course review: tables, joins, and one practice quiz."
+          },
+          {
+            "start": "12:00",
+            "end": "13:00",
+            "label": "Lunch",
+            "kind": "meal",
+            "title": "Lunch",
+            "detail": "Sample midday meal away from the desk."
+          },
+          {
+            "start": "21:30",
+            "end": "22:15",
+            "label": "Wind-down",
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
+          }
+        ]
+      },
+      {
+        "date": "2027-03-20",
         "blocks": [
           {
             "start": "06:00",
             "end": null,
             "label": "Wake",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
           },
           {
-            "start": "07:15",
-            "end": "08:00",
-            "label": "Sample Strength",
-            "kind": "workout"
-          },
-          {
-            "start": "08:30",
+            "start": "08:00",
             "end": "09:00",
-            "label": "Breakfast",
-            "kind": "meal"
+            "label": "Easy walk",
+            "kind": "workout",
+            "title": "Easy walk",
+            "detail": "Sample easy walk around the block."
+          },
+          {
+            "start": "12:00",
+            "end": "13:00",
+            "label": "Lunch",
+            "kind": "meal",
+            "title": "Lunch",
+            "detail": "Sample midday meal away from the desk."
+          },
+          {
+            "start": "21:30",
+            "end": "22:15",
+            "label": "Wind-down",
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
+          }
+        ]
+      },
+      {
+        "date": "2027-03-21",
+        "blocks": [
+          {
+            "start": "06:00",
+            "end": null,
+            "label": "Wake",
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
+          },
+          {
+            "start": "08:00",
+            "end": "09:00",
+            "label": "Sample Strength",
+            "kind": "workout",
+            "title": "Sample Strength",
+            "detail": "Push, pull, legs, and carry work for the sample session."
           },
           {
             "start": "10:00",
-            "end": "12:00",
-            "label": "Errands",
-            "kind": "other"
-          },
-          {
-            "start": "12:30",
-            "end": "13:00",
-            "label": "Lunch",
-            "kind": "meal"
-          },
-          {
-            "start": "14:00",
             "end": "16:00",
-            "label": "Reading",
-            "kind": "rest"
-          },
-          {
-            "start": "18:30",
-            "end": "19:15",
-            "label": "Dinner",
-            "kind": "meal"
+            "label": "Sample outing",
+            "kind": "other",
+            "title": "Sample outing",
+            "detail": "Sample outing with a packed lunch."
           },
           {
             "start": "21:30",
-            "end": "22:00",
+            "end": "22:15",
             "label": "Wind-down",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
           }
         ]
       },
       {
-        "date": "2027-01-02",
+        "date": "2027-03-22",
         "blocks": [
           {
-            "start": "06:00",
+            "start": "05:20",
             "end": null,
             "label": "Wake",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
           },
           {
-            "start": "07:15",
-            "end": "08:00",
-            "label": "Sample Cardio",
-            "kind": "workout"
-          },
-          {
-            "start": "08:30",
-            "end": "09:00",
-            "label": "Breakfast",
-            "kind": "meal"
-          },
-          {
-            "start": "12:30",
-            "end": "13:00",
-            "label": "Lunch",
-            "kind": "meal"
-          },
-          {
-            "start": "18:30",
-            "end": "19:15",
-            "label": "Dinner",
-            "kind": "meal"
-          },
-          {
-            "start": "21:30",
-            "end": "22:00",
-            "label": "Wind-down",
-            "kind": "sleep"
-          }
-        ]
-      },
-      {
-        "date": "2027-01-03",
-        "blocks": [
-          {
-            "start": "07:30",
-            "end": null,
-            "label": "Wake",
-            "kind": "sleep"
+            "start": "05:40",
+            "end": "06:25",
+            "label": "Sample Mobility",
+            "kind": "workout",
+            "title": "Sample Mobility",
+            "detail": "Sample mobility session: hips, shoulders, and easy carries."
           },
           {
             "start": "09:00",
-            "end": "10:00",
-            "label": "Easy walk",
-            "kind": "workout"
-          },
-          {
-            "start": "12:30",
-            "end": "13:00",
-            "label": "Lunch",
-            "kind": "meal"
+            "end": "12:00",
+            "label": "Project work",
+            "kind": "other",
+            "title": "Project work",
+            "detail": "Sample focus block for the invented project list."
           },
           {
             "start": "21:30",
-            "end": "22:00",
+            "end": "22:15",
             "label": "Wind-down",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
           }
         ]
       },
       {
-        "date": "2027-01-04",
+        "date": "2027-03-23",
         "blocks": [
           {
-            "start": "06:45",
+            "start": "05:20",
             "end": null,
             "label": "Wake",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
           },
           {
-            "start": "07:00",
-            "end": "07:45",
+            "start": "05:40",
+            "end": "06:25",
             "label": "Sample Strength",
-            "kind": "workout"
+            "kind": "workout",
+            "title": "Sample Strength",
+            "detail": "Push, pull, legs, and carry work for the sample session."
           },
           {
             "start": "09:00",
-            "end": "17:00",
-            "label": "Work",
-            "kind": "other"
-          },
-          {
-            "start": "18:30",
-            "end": "19:15",
-            "label": "Dinner",
-            "kind": "meal"
+            "end": "12:00",
+            "label": "Project work",
+            "kind": "other",
+            "title": "Project work",
+            "detail": "Sample focus block for the invented project list."
           },
           {
             "start": "21:30",
-            "end": "22:00",
+            "end": "22:15",
             "label": "Wind-down",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
           }
         ]
       },
       {
-        "date": "2027-01-05",
+        "date": "2027-03-24",
         "blocks": [
           {
-            "start": "06:45",
+            "start": "05:20",
             "end": null,
             "label": "Wake",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wake",
+            "detail": "Sample morning start: water, then get moving."
           },
           {
-            "start": "07:00",
-            "end": "07:45",
-            "label": "Sample Cardio",
-            "kind": "workout"
+            "start": "05:40",
+            "end": "06:25",
+            "label": "Sample Mobility",
+            "kind": "workout",
+            "title": "Sample Mobility",
+            "detail": "Sample mobility session: hips, shoulders, and easy carries."
           },
           {
             "start": "09:00",
-            "end": "17:00",
-            "label": "Work",
-            "kind": "other"
-          },
-          {
-            "start": "18:30",
-            "end": "19:15",
-            "label": "Dinner",
-            "kind": "meal"
+            "end": "12:00",
+            "label": "Project work",
+            "kind": "other",
+            "title": "Project work",
+            "detail": "Sample focus block for the invented project list."
           },
           {
             "start": "21:30",
-            "end": "22:00",
+            "end": "22:15",
             "label": "Wind-down",
-            "kind": "sleep"
+            "kind": "sleep",
+            "title": "Wind-down",
+            "detail": "Sample night routine and lights out."
           }
         ]
       }
     ]
   },
   "money": {
-    "month": "2027-01",
-    "updatedAt": "2027-01-01T07:00:00-08:00",
-    "spent": 0,
-    "target": 900,
+    "month": "2027-03",
+    "updatedAt": "2027-03-17T19:05:00-07:00",
+    "spent": 148.2,
+    "target": 920,
     "cap": 1100,
     "projected": 640,
     "paceStatus": "on_track",
-    "paceLabel": "On track · under $1,100 cap",
-    "paceDetail": "Bills only · Day 1 of 31 · Target $900",
-    "dayOfMonth": 1,
+    "paceLabel": "On track · under sample cap",
+    "paceDetail": "Sample bills plus a few purchases · Day 18 of 31 · Target $920",
+    "dayOfMonth": 18,
     "daysInMonth": 31,
-    "recurringMonthly": 640,
+    "recurringMonthly": 486,
+    "assets": 18420.55,
+    "liabilities": 3120.4,
+    "netWorth": {
+      "value": 15300.15,
+      "delta": 86.4,
+      "since": "Mar 14",
+      "trendNote": "Sample linked accounts; retirement held at Feb 26"
+    },
+    "history": [
+      {
+        "date": "2026-12-18",
+        "value": 14922.55
+      },
+      {
+        "date": "2026-12-25",
+        "value": 14904.15
+      },
+      {
+        "date": "2027-01-01",
+        "value": 14931.75
+      },
+      {
+        "date": "2027-01-08",
+        "value": 14973.9
+      },
+      {
+        "date": "2027-01-15",
+        "value": 14955.5
+      },
+      {
+        "date": "2027-01-22",
+        "value": 14983.1
+      },
+      {
+        "date": "2027-01-29",
+        "value": 15025.25
+      },
+      {
+        "date": "2027-02-05",
+        "value": 15006.85
+      },
+      {
+        "date": "2027-02-12",
+        "value": 15034.45
+      },
+      {
+        "date": "2027-02-19",
+        "value": 15076.6
+      },
+      {
+        "date": "2027-02-26",
+        "value": 15058.2
+      },
+      {
+        "date": "2027-03-05",
+        "value": 15085.8
+      },
+      {
+        "date": "2027-03-17",
+        "value": 15300.15
+      }
+    ],
+    "pace": {
+      "status": "on_track",
+      "projected": 640,
+      "label": "On track · under sample cap",
+      "detail": "Sample bills plus a few purchases",
+      "previousClose": "February closed at $870 spent, under the sample cap."
+    },
     "lines": [
       {
-        "name": "Transport",
+        "name": "Sample rent share",
         "spent": 0,
-        "budget": 300
+        "budget": 280
       },
       {
-        "name": "Utilities & subscriptions",
-        "spent": 0,
-        "budget": 150
+        "name": "Sample utilities",
+        "spent": 42.1,
+        "budget": 90
       },
       {
-        "name": "Groceries",
-        "spent": 0,
-        "budget": 250
+        "name": "Sample groceries",
+        "spent": 61.4,
+        "budget": 180
       },
       {
-        "name": "Household",
-        "spent": 0,
-        "budget": 100
+        "name": "Sample transit",
+        "spent": 18.5,
+        "budget": 70
       },
       {
-        "name": "Fun",
+        "name": "Sample household",
+        "spent": 26.2,
+        "budget": 160
+      },
+      {
+        "name": "Sample fun",
+        "spent": 0,
+        "budget": 80
+      },
+      {
+        "name": "Sample other",
         "spent": 0,
         "budget": 60
-      },
-      {
-        "name": "Other",
-        "spent": 0,
-        "budget": 40
       }
     ],
     "accounts": [
       {
-        "label": "Checking",
+        "label": "Sample checking",
         "last4": "0001",
-        "balance": 1500,
-        "asOf": null
+        "balance": 2140.33,
+        "asOf": null,
+        "group": "cash"
       },
       {
-        "label": "Savings",
+        "label": "Sample savings",
         "last4": "0002",
-        "balance": 4000,
-        "asOf": null
+        "balance": 5088.12,
+        "asOf": null,
+        "group": "cash"
       },
       {
-        "label": "Brokerage",
+        "label": "Sample brokerage",
         "last4": "0003",
-        "balance": 6000,
-        "asOf": null
+        "balance": 6292.1,
+        "asOf": null,
+        "group": "investments"
       },
       {
-        "label": "Credit card",
+        "label": "Sample retirement",
         "last4": null,
-        "balance": 25,
-        "asOf": null
+        "balance": 4900,
+        "asOf": "Feb 26",
+        "group": "investments"
+      },
+      {
+        "label": "Sample auto loan",
+        "last4": null,
+        "balance": -2980.4,
+        "asOf": null,
+        "group": "debts"
+      },
+      {
+        "label": "Sample card",
+        "last4": "0002",
+        "balance": -140,
+        "asOf": null,
+        "group": "debts"
+      }
+    ],
+    "holdings": [
+      {
+        "name": "Sample index fund",
+        "value": 4120.4,
+        "accountLast4": "0003"
+      },
+      {
+        "name": "Sample bond fund",
+        "value": 2171.7,
+        "accountLast4": "0003"
+      }
+    ],
+    "tsp": {
+      "name": "Sample TSP",
+      "balance": 4900,
+      "asOf": "Feb 26"
+    },
+    "transactions": [
+      {
+        "date": "2027-03-17",
+        "merchant": "Sample Market",
+        "category": "Groceries",
+        "accountLast4": "0001",
+        "amount": -32.18,
+        "pending": false
+      },
+      {
+        "date": "2027-03-17",
+        "merchant": "Sample Transit",
+        "category": "Transit",
+        "accountLast4": "0001",
+        "amount": -6.5,
+        "pending": true
+      },
+      {
+        "date": "2027-03-16",
+        "merchant": "Sample Cafe",
+        "category": "Food & drink",
+        "accountLast4": "0001",
+        "amount": -8.4,
+        "pending": false
+      },
+      {
+        "date": "2027-03-16",
+        "merchant": "Sample Payroll",
+        "category": "Income",
+        "accountLast4": "0001",
+        "amount": 1240,
+        "pending": false
+      },
+      {
+        "date": "2027-03-16",
+        "merchant": "Sample transfer to savings",
+        "category": "Transfer",
+        "accountLast4": "0001",
+        "amount": -500,
+        "pending": false
+      },
+      {
+        "date": "2027-03-15",
+        "merchant": "Sample Hardware",
+        "category": "Household",
+        "accountLast4": "0002",
+        "amount": -26.2,
+        "pending": false
+      },
+      {
+        "date": "2027-03-15",
+        "merchant": "Sample Utility",
+        "category": "Utilities",
+        "accountLast4": "0001",
+        "amount": -42.1,
+        "pending": false
+      },
+      {
+        "date": "2027-03-15",
+        "merchant": "Sample card payment",
+        "category": "Payment",
+        "accountLast4": "0001",
+        "amount": -200,
+        "pending": false
+      },
+      {
+        "date": "2027-03-14",
+        "merchant": "Sample Books",
+        "category": "Fun",
+        "accountLast4": "0001",
+        "amount": -14,
+        "pending": false
+      }
+    ],
+    "bills": [
+      {
+        "name": "Sample card",
+        "amount": 25,
+        "due": "2027-03-18",
+        "cadence": "monthly"
+      },
+      {
+        "name": "Sample auto loan",
+        "amount": 312.4,
+        "due": "2027-03-22",
+        "cadence": "monthly"
+      },
+      {
+        "name": "Sample insurance",
+        "amount": 88,
+        "due": "2027-03-25",
+        "cadence": "monthly",
+        "estimated": true
+      },
+      {
+        "name": "Sample phone",
+        "amount": 28,
+        "due": "2027-03-28",
+        "cadence": "monthly"
+      },
+      {
+        "name": "Sample storage",
+        "amount": 6.5,
+        "due": "2027-03-30",
+        "cadence": "monthly"
+      },
+      {
+        "name": "Sample internet",
+        "amount": 45,
+        "due": "2027-04-05",
+        "cadence": "monthly",
+        "estimated": true
       }
     ],
     "recurring": [
       {
-        "name": "Car payment",
-        "amount": 320,
+        "name": "Sample auto loan",
+        "amount": 312.4,
         "cadence": "monthly"
       },
       {
-        "name": "Car insurance",
-        "amount": 140,
+        "name": "Sample insurance",
+        "amount": 88,
         "cadence": "monthly"
       },
       {
-        "name": "Internet",
-        "amount": 55,
+        "name": "Sample phone",
+        "amount": 28,
+        "cadence": "monthly"
+      },
+      {
+        "name": "Sample internet",
+        "amount": 45,
         "cadence": "monthly",
         "approx": true
       },
       {
-        "name": "Phone",
-        "amount": 25,
-        "cadence": "monthly"
-      },
-      {
-        "name": "Streaming",
-        "amount": 12,
-        "cadence": "monthly"
-      },
-      {
-        "name": "Cloud storage",
-        "amount": 3,
-        "cadence": "monthly"
-      },
-      {
-        "name": "Gym",
-        "amount": 20,
+        "name": "Sample storage",
+        "amount": 6.5,
         "cadence": "monthly"
       }
     ]

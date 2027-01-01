@@ -1,4 +1,4 @@
-const SHELL_CACHE = "duo-hub-shell-v1";
+const SHELL_CACHE = "duo-hub-shell-v2";
 const SNAPSHOT_CACHE = "duo-hub-snapshot-v1";
 const IMAGE_CACHE = "duo-hub-images-v1";
 const SHELL_URLS = [

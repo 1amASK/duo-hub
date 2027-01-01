@@ -71,6 +71,19 @@ export function parseHhmm(value: string): number | null {
   return Number(match[1]) * 60 + Number(match[2]);
 }
 
+export function addIsoDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return isoDate;
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+export function isoDayDiff(from: string, to: string): number {
+  const start = Date.parse(`${from}T00:00:00Z`);
+  const end = Date.parse(`${to}T00:00:00Z`);
+  if (Number.isNaN(start) || Number.isNaN(end)) return 0;
+  return Math.round((end - start) / 86_400_000);
+}
+
 export function formatHhmm(value: string): string {
   const minutes = parseHhmm(value);
   if (minutes === null) return value;
