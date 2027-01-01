@@ -43,7 +43,10 @@ async function expectCss(page: Page, selector: string) {
       touchAction: style.touchAction,
     };
   });
-  expect(css.userSelect, selector + " user-select").toBe("none");
+  await expect.poll(async () => page.locator(selector).first().evaluate((node) => {
+    const style = getComputedStyle(node);
+    return style.userSelect || style.getPropertyValue("-webkit-user-select");
+  }), { message: selector + " user-select" }).toBe("none");
   expect(css.touchAction, selector + " touch-action").toBe("none");
   expect(["none", "transparent", "rgba(0, 0, 0, 0)"], selector + " tap highlight " + css.tap).toContain(css.tap);
   if (css.callout) expect(css.callout, selector + " callout").toBe("none");
