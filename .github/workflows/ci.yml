@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Unit tests (includes JSON Schema check of the sample snapshot)
+        run: npm test
+      - name: Type-check and build
+        run: npm run build
+      - name: Shell scripts parse
+        run: bash -n scripts/deploy.sh scripts/publish.sh scripts/check-access.sh
+      - name: Snapshot staging helper runs on the sample
+        run: python3 scripts/export_snapshot.py --snapshot sample-snapshot.json --assets public/img --out staged-snapshot
